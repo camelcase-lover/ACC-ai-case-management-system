@@ -1,6 +1,6 @@
-##ACC AI CASE MANAGEMENT SYSTEM
+## ACC AI CASE MANAGEMENT SYSTEM
 
-####Our architecture will have three major pillars
+#### Our architecture will have three major pillars
 
 1. Case Management: Handles complaints, evidence, investigations, communication, deadlines and case outcomes.
 2. AI Intellicagence: Handles OCR, classification, summarization,legal research, evidence analysis and predictions.
