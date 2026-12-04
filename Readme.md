@@ -6,7 +6,7 @@
 2. AI Intellicagence: Handles OCR, classification, summarization,legal research, evidence analysis and predictions.
 3. Citizen EngagementL Handles guided submissions, WhatApp communication, multilingual support, voice interactions and public legal education.
 
-### Project investigations
+### Project installation
 1. cd frontend
 2. ``npm install``
 3. ``npn run dev`` || ``npm start``
