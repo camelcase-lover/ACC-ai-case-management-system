@@ -26,10 +26,41 @@ api/
       models.py            # SQLAlchemy models (optional) or raw SQL
       schemas.py           # Pydantic request/response schemas
       crud.py              # create/get/update operations
-      extraction.py        # AI extraction adapter + Pydantic validation
       reconciliation.py    # Decimal-safe reconciliation
       storage.py           # object storage client
       audit.py             # audit event recording
+      api/
+        documents.py
+        transactions.py
+      ai/                  # AI extraction pipeline (lean, no separate service)
+        __init__.py
+        config.py          # LLM/OCR settings (Pydantic BaseSettings)
+        orchestrator.py    # runs the 11-stage pipeline per document
+        schemas/
+          __init__.py
+          document.py      # DocumentProcessingRequest/Result, ProcessingStatus
+          transaction.py   # ExtractedTransaction, ReviewStatus, ValidationStatus
+          extraction.py    # ExtractionResult, ExtractionMetadata, SourceEvidence
+        extractors/
+          __init__.py
+          base.py          # BaseExtractor abstract class
+          pdf_extractor.py # Stage 3: PyMuPDF text extraction
+          ocr_extractor.py # Stage 4: OCR fallback (Tesseract/PaddleOCR)
+          llm_extractor.py # Stage 6: hosted LLM structured extraction
+        services/
+          __init__.py
+          normalization.py # Stage 5: text normalization
+          validation.py    # Stages 7-8: Pydantic + source-reference validation
+          persistence.py   # Stage 9: DB persistence of transactions
+        prompts/
+          __init__.py
+          transaction_extraction.py  # Stage 6: system + user prompts
+        tests/
+          fixtures/
+          test_pdf_extraction.py
+          test_ocr_extraction.py
+          test_llm_extractor.py
+          test_pipeline.py
     alembic/               # migrations (or run 001_initial_schema.sql directly)
     requirements.txt
     .env
@@ -47,6 +78,27 @@ api/
 | `API_PORT` | port | `8000` |
 
 **Never expose `SUPABASE_KEY`/service-role credentials to the frontend.** The backend mediates all storage access.
+
+## AI module — interfaces and responsibilities
+
+The `ai/` package is a library called by the API layer, not a separate service. It is invoked by `POST /officer/complaints/{id}/process` through `ai/orchestrator.py`.
+
+| Interface | Responsibility | Called by |
+|-----------|---------------|-----------|
+| `ai/orchestrator.py` `run(document_id)` | Runs the 11-stage pipeline (intake → validation → persistence) | API `POST /process` |
+| `ai/orchestrator.py` `retry(document_id)` | Re-runs extraction for a failed document | API `POST /process` (retry) |
+| `ai/extractors/pdf_extractor.py` | Stage 3: PyMuPDF text extraction per page | orchestrator |
+| `ai/extractors/ocr_extractor.py` | Stage 4: OCR fallback for scanned/image docs | orchestrator |
+| `ai/extractors/llm_extractor.py` | Stage 6: hosted LLM structured extraction | orchestrator |
+| `ai/services/normalization.py` | Stage 5: text normalization | orchestrator |
+| `ai/services/validation.py` | Stages 7–8: Pydantic validation + source-reference check | orchestrator |
+| `ai/services/persistence.py` | Stage 9: insert `transactions` rows (`review_status=pending`) | orchestrator |
+| `ai/prompts/transaction_extraction.py` | Stage 6: system + user extraction prompts | `llm_extractor` |
+| `ai/config.py` | LLM/OCR settings (Pydantic `BaseSettings`) | all ai modules |
+
+**AI → Backend:** `orchestrator.run(document_id)` persists transactions via `persistence.persist_transactions`; returns `ExtractionResult`.
+**Backend → Database:** `documents.processing_status` and `transactions.review_status` track progress.
+**Backend → Frontend:** `GET /officer/complaints/{id}` returns `transactions[]` with `review_status`, `extraction_confidence`, `source_page`, `source_excerpt`, `validation_status`; `PATCH /officer/transactions/{id}` handles officer confirm/correct/reject.
 
 ## Implementation order
 

@@ -253,9 +253,12 @@ Response (200):
   "processingStatus": "completed",
   "ocrStatus": "completed",
   "ocrExcerpt": "...",
+  "extractionMethod": "ocr",
+  "validationStatus": "valid",
   "failedReason": null
 }
 ```
+Note: `ai_raw_output` (the original LLM output) is stored backend-only and is not returned to the frontend; it preserves the immutable AI output for audit.
 
 Errors: 404 not found.
 
@@ -370,6 +373,8 @@ Response (200):
       "sourcePage": 1,
       "sourceExcerpt": "KCB BANK KENYA | RTGS REF: FT2619588412 ...",
       "extractionConfidence": 0.97,
+      "extractionMethod": "ocr",
+      "validationStatus": "valid",
       "reviewStatus": "pending"
     }
   ],

@@ -125,7 +125,8 @@ flowchart TB
     end
 
     subgraph AI["AI Extraction (hosted LLM + adapter)"]
-        Extractor[Structured Extraction]
+        OCR[PDF text & OCR (PyMuPDF/Tesseract)]
+        Extractor[Structured financial extraction (LLM + Pydantic)]
     end
 
     CW -->|HTTPS JSON| Intake
@@ -137,13 +138,15 @@ flowchart TB
     Intake --> DB
     Docs --> Obj
     Docs --> DB
+    Docs --> OCR
     Queue --> DB
     Review --> DB
     Reconcile --> DB
     Audit --> DB
 
-    Extractor -.->|structured JSON| Docs
+    OCR -.->|page text| Extractor
     Extractor -.->|candidate transactions| Review
+    Extractor -.->|structured JSON| Docs
 ```
 
 ---

@@ -53,12 +53,13 @@ Purpose: uploaded evidence files linked to a complaint.
 | mime_type | text | NO | | |
 | size_bytes | bigint | NO | | |
 | processing_status | text | NO | 'pending' | check: pending/processing/completed/failed |
+| ocr_status | text | YES | | check: null/pending/completed/failed |
 | created_at | timestamptz | NO | now() | |
 
 Indexes: `complaint_id`, `processing_status`.
 
 Example:
-- complaint_id: `...`, original_filename: `KCB_RTGS_Confirmation_Slip.jpg`, storage_path: `complaints/<complaint_id>/docs/<uuid>.jpg`, mime_type: `image/jpeg`, size_bytes: `655360`, processing_status: `completed`.
+- complaint_id: `...`, original_filename: `KCB_RTGS_Confirmation_Slip.jpg`, storage_path: `complaints/<complaint_id>/docs/<uuid>.jpg`, mime_type: `image/jpeg`, size_bytes: `655360`, processing_status: `completed`, ocr_status: `completed`.
 
 ### transactions
 
@@ -78,6 +79,9 @@ Purpose: extracted candidate financial transactions linked to a source document.
 | source_page | integer | YES | | |
 | source_excerpt | text | YES | | |
 | extraction_confidence | numeric(3,2) | YES | | check: 0–1 |
+| extraction_method | text | YES | | check: null/pdf_text/ocr/llm/manual |
+| validation_status | text | YES | | check: null/valid/needs_review/invalid |
+| ai_raw_output | jsonb | YES | | original LLM output, immutable |
 | review_status | text | NO | 'pending' | check: pending/confirmed/corrected/rejected |
 | corrected_amount | numeric | YES | | |
 | reviewed_by | text | YES | | |

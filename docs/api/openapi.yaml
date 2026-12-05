@@ -408,7 +408,31 @@ components:
         processingStatus: { type: string }
         ocrStatus: { type: string }
         ocrExcerpt: { type: string }
+        extractionMethod: { type: string, enum: [pdf_text, ocr, llm, manual] }
+        validationStatus: { type: string, enum: [valid, needs_review, invalid] }
         failedReason: { type: string }
+
+    ExtractionMetadata:
+      type: object
+      properties:
+        model: { type: string }
+        extractionMethod: { type: string }
+        processedAt: { type: string, format: 'date-time' }
+        pageCount: { type: integer }
+        warnings:
+          type: array
+          items: { type: string }
+
+    ExtractionResult:
+      type: object
+      properties:
+        complaintId: { type: string, format: uuid }
+        documentId: { type: string, format: uuid }
+        transactions:
+          type: array
+          items: { $ref: '#/components/schemas/Transaction' }
+        metadata: { $ref: '#/components/schemas/ExtractionMetadata' }
+        overallStatus: { type: string, enum: [valid, needs_review, invalid] }
 
     ProcessingTriggered:
       type: object
@@ -447,6 +471,8 @@ components:
         sourcePage: { type: integer }
         sourceExcerpt: { type: string }
         extractionConfidence: { type: number, minimum: 0, maximum: 1 }
+        extractionMethod: { type: string, enum: [pdf_text, ocr, llm, manual] }
+        validationStatus: { type: string, enum: [valid, needs_review, invalid] }
         reviewStatus: { type: string }
         correctedAmount: { type: string }
         reviewedBy: { type: string }

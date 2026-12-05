@@ -86,6 +86,44 @@ Run the complete flow from a clean browser:
 - Model timeout/malformed JSON: extraction marked failed/retryable; never fake success
 - Empty states: no cases → "no cases found"; no documents → "no documents"
 
+## AI extraction and reconciliation tests
+
+### Synthetic fixtures (`backend/ai/tests/fixtures/`)
+
+| Fixture | Description |
+|---------|-------------|
+| `clean_receipt.pdf` | Digital PDF with selectable text, one transaction: KES 300,000, 2026-07-14 |
+| `scanned_receipt.jpg` | Scanned image requiring OCR, one transaction: KES 200,000 |
+| `multi_transaction.pdf` | Two transactions on one page: KES 150,000 + KES 100,000 |
+| `missing_currency.pdf` | Amount present, no currency → `currency = null` + warning |
+| `unreadable_amount.pdf` | Amount blurred → `amount = null`, needs review |
+| `duplicate_receipt.pdf` | Same amount as another doc → two separate candidate transactions |
+| `conflicting_amounts.pdf` | Two amounts on one page → two candidates, officer disambiguates |
+
+### Test scenarios
+
+| # | Scenario | Expected outcome |
+|---|----------|------------------|
+| 1 | Clean digital PDF receipt | Extraction valid, source-verified, `review_status=pending` |
+| 2 | Scanned receipt requiring OCR | OCR path used, transaction extracted |
+| 3 | Receipt with multiple transactions | Multiple rows, one per transaction |
+| 4 | Receipt with missing currency | `currency=null`, warning, `needs_review` |
+| 5 | Receipt with unreadable amount | `amount=null`, `needs_review`, manual entry allowed |
+| 6 | Duplicate receipt | Duplicate candidates flagged, not silently deduplicated |
+| 7 | Document with conflicting amounts | Multiple candidates, officer resolves |
+| 8 | Malformed LLM response | Extraction `failed`/`retryable`, never faked |
+| 9 | LLM timeout | Retry up to 2×, then `processing_failed` |
+| 10 | Failed OCR | `ocr_status=failed`, manual entry allowed, complaint preserved |
+| 11 | Officer correction after extraction | `corrected_amount` stored, audit event written |
+| 12 | Reconciliation with verified and disputed transactions | Only confirmed enter `verified_total` |
+
+### Acceptance criteria
+
+- **Unit:** each extractor/service returns the correct shape for each fixture; Pydantic rejects invalid amounts/confidence.
+- **Integration:** `orchestrator.run(document_id)` persists transactions with `review_status=pending`; reconciliation matches Decimal math.
+- **End-to-end:** officer uploads document → extraction runs → officer confirms/corrects/rejects → reconciliation updates → audit event written → public tracking shows safe status only.
+- **AI uncertainty:** every AI result has `extraction_confidence`, `source_page`, `supporting_text`; uncertain transactions are `needs_review`, never auto-confirmed.
+
 ## Definition of done (per feature)
 
 A feature is done when:
