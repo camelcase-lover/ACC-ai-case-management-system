@@ -1,52 +1,55 @@
 # ACC AI Case Management System
 
-An AI-assisted complaint intake, triage, and case investigation platform built for Kenya's **Advocates Complaints Commission (ACC)**.
+An AI-assisted complaint intake and evidence-review prototype for the Advocates Complaints Commission (ACC) hackathon.
 
-The system streamlines how citizens lodge and track complaints against advocates (via Web and WhatsApp in English and Swahili) while giving ACC officers automated classification, OCR evidence extraction, precedent search, and citation-backed legal research tools.
+## Project status
 
----
+**This repository is a five-day hackathon MVP, not a production ACC system.** The active goal is one complete workflow:
 
-## System Architecture
+**Citizen complaint → evidence upload → officer case workspace → source-linked transaction extraction → deterministic financial reconciliation → officer verification and audit timeline.**
 
-For detailed component diagrams, data flows, AI pipelines, and security specifications, see **[`architecture.md`](./docs/architecture.md)**:
+The differentiator is an evidence-backed money-trail review workflow, not a generic complaint form paired with a chatbot.
 
-* **End-to-End Architecture Diagram** across Intake Channels, Rust Core API, AI Intelligence Layer, and Data Infrastructure.
-* **Full Frontend & Backend Directory Mapping** (`frontend/`, `api/acc-api/`, `whatsapp-bot/`).
-* **Citizen Intake & Officer Investigation Workflows** (OCR, Missing-Info Detection, Legal RAG, and `pgvector` Similar-Case Retrieval).
-* **Governance & Guardrails** (RBAC, PII redaction, audit logging, and human-in-the-loop approvals).
+> Features in older architecture documents or scaffold folders are not necessarily implemented. A proposed capability is not a working feature.
 
----
+## Start here
 
-## Tech Stack
+| Document | Purpose |
+|---|---|
+| [Five-Day MVP Build Specification](./docs/MVP-BUILD-SPEC.md) | **Source of truth for current work:** scope, demo, data model, API contract, extraction rules, screens, five-day plan, and definition of done |
+| [Deferred Product Roadmap](./docs/POST-MVP-ROADMAP.md) | Out-of-scope flows and acceptance criteria to preserve the wider vision if the MVP finishes early or work continues |
+| [System Architecture](./docs/architecture.md) | Earlier future-state architecture reference; read its status note first |
 
-| Layer | Technology | Role |
-| :--- | :--- | :--- |
-| **Web Frontend** | React (`frontend/`) | Public citizen portal (complaint filing, status tracking, legal FAQ chatbot) & ACC officer investigation workspace. |
-| **Core Backend API** | Rust (`api/acc-api/`) | REST API, RBAC/SSO authentication, case lifecycle state machine, webhooks, and audit logging. |
-| **Messaging Channel** | Node.js (`whatsapp-bot/`) | Conversational WhatsApp intake, voice/media uploads, and ticket status notifications. |
-| **AI Intelligence** | OCR, ASR, LLM + Legal RAG | Document extraction, EN/SW normalization, misconduct classification, missing-info detection, and statutory Q&A. |
-| **Data & Queue** | PostgreSQL + `pgvector`, Redis, Object Storage | Relational case records, semantic embeddings for precedent search, async job workers, and encrypted evidence storage. |
+## Active MVP stack
 
----
+- **Frontend:** existing React + Vite + Tailwind application in frontend/.
+- **Backend:** one API service. The current Rust crate is a minimal scaffold; the MVP specification proposes FastAPI rather than maintaining two backends.
+- **Data/storage:** one managed PostgreSQL database and private object storage (Supabase is proposed).
+- **Document processing:** PDF text extraction with OCR fallback only where needed.
+- **AI:** structured evidence extraction behind one provider adapter, validated by a schema.
+- **Financial calculations:** deterministic backend arithmetic using decimal-safe types. The LLM must not calculate totals or decide whether misconduct occurred.
 
-## Repository Structure
+If the team has already made a working infrastructure choice, keep it if switching would threaten delivery; update the specification to match the actual decision.
 
-```text
-├── README.md              # Project overview and setup guide
-├── docs/
-│   └── architecture.md    # Detailed system design, diagrams, and workflows
-├── api/
-│   └── acc-api/           # Rust core API service
-├── frontend/              # React web application (Citizen & Officer portals)
-└── whatsapp-bot/          # Node.js WhatsApp bot service
-```
+## Repository structure
 
----
+- frontend/ — React web application scaffold.
+- api/acc-api/ — current Rust API scaffold; not a completed backend.
+- whatsapp-bot/ — Node.js scaffold; WhatsApp is deferred from the five-day MVP.
+- docs/ — active MVP specification, deferred roadmap, and architecture reference.
 
-## Development Status & Team Workflow
+## Five-day priority
 
-The repository is currently structured with service scaffolds across all three tiers:
+1. Day 1: freeze scope, select stack, agree API contracts, deploy skeleton.
+2. Day 2: complaint submission and private evidence storage.
+3. Day 3: officer queue/workspace and extraction integration.
+4. Day 4: verified ledger, reconciliation, audit events, deployment.
+5. Day 5: feature freeze, end-to-end testing, demo rehearsal, demo-blocking fixes only.
 
-1. **Frontend (`frontend/src/pages/`):** Page components and module folders are scaffolded. Build UI flows against shared mock contracts in `frontend/src/utils/constant.js` while REST endpoints are finalized.
-2. **Backend (`api/acc-api/src/main.rs`):** Rust crate initialized (`acc-api`). Implement core REST routes, RBAC middleware, and webhook receivers matching the contracts in `ARCHITECTURE.md`.
-3. **WhatsApp Bot (`whatsapp-bot/index.js`):** Node.js entrypoint initialized. Wire webhook verification and forward intake payloads/media to `api/acc-api/`. 
+Do not expand scope while any P0 acceptance criterion in the MVP specification is incomplete.
+
+## Demo and data safety
+
+Use synthetic names, contacts, firms, documents, and transaction records only. A difference between a claimed amount and documented payments means **“not reconciled in currently verified evidence”**—not proof that money was stolen or that misconduct occurred.
+
+This is a hackathon prototype. It is not an official ACC service, legal advice, or a production-ready case-management system.

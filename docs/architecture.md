@@ -1,5 +1,15 @@
 # System Architecture — ACC AI Case Management System
 
+> **STATUS NOTE — FUTURE-STATE REFERENCE, NOT THE FIVE-DAY BUILD PLAN**
+>
+> This document preserves the broader product architecture and includes capabilities **not currently in scope** for the five-day hackathon MVP. Some components below are proposals, not implemented services. The active implementation contract is [`MVP-BUILD-SPEC.md`](./MVP-BUILD-SPEC.md); deferred flows and acceptance criteria are in [`POST-MVP-ROADMAP.md`](./POST-MVP-ROADMAP.md).
+>
+> Do not build the full architecture below during the hackathon. WhatsApp, legal RAG, vector search, Redis/workers, SSO/RBAC administration, statutory deadline automation, and the wider AI suite are deferred. The MVP is one web intake-to-officer evidence reconciliation workflow.
+>
+> This repository is a prototype, not an official ACC service. Use synthetic data only.
+>
+> ---
+
 ## 1. System Overview & Problem Context
 
 The **ACC AI Case Management System** is a dual-channel public complaint intake, triage, and investigation platform built for Kenya's **Advocates Complaints Commission (ACC)**.
