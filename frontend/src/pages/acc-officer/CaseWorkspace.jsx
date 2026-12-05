@@ -1,4 +1,5 @@
-import { useState, useParams, useNavigate } from 'react'
+import { useState } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
 import { MOCK_CASES, MOCK_LEGAL_RAG_SEED } from '@/utils/constant'
 import AISummary from '@/pages/investigation/ai/AISummary'
 import ClassificationResult from '@/pages/results/ClassificationResult'
