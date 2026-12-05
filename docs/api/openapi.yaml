@@ -1,0 +1,580 @@
+openapi: 3.0.3
+info:
+  title: ACC AI Case Management System API
+  version: 1.0.0-mvp
+  description: |
+    Five-day hackathon MVP for the Advocates Complaints Commission (ACC).
+    One backend API serving the citizen intake, public tracking, and officer
+    workspace. Prototype only — not a production ACC system.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+tags:
+  - name: health
+  - name: complaints
+  - name: tracking
+  - name: documents
+  - name: officer
+paths:
+  /health:
+    get:
+      summary: Deployment health check
+      tags: [health]
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /complaints:
+    post:
+      summary: Create a complaint (citizen intake)
+      tags: [complaints]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateComplaintRequest'
+      responses:
+        '201':
+          description: Complaint created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateComplaintResponse'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '409':
+          $ref: '#/components/responses/Error409'
+
+  /complaints/{complaintId}/documents:
+    post:
+      summary: Upload supporting document
+      tags: [documents]
+      parameters:
+        - $ref: '#/components/parameters/ComplaintId'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Document uploaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadDocumentResponse'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+
+  /complaints/{complaintId}/documents:
+    get:
+      summary: List documents attached to a case
+      tags: [documents]
+      parameters:
+        - $ref: '#/components/parameters/ComplaintId'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+      responses:
+        '200':
+          description: Document list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDocument'
+
+  /tracking/{reference}:
+    get:
+      summary: Public safe status lookup by reference
+      tags: [tracking]
+      parameters:
+        - $ref: '#/components/parameters/Reference'
+      responses:
+        '200':
+          description: Safe tracking status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackingResponse'
+        '404':
+          $ref: '#/components/responses/Error404'
+
+  /documents/{documentId}:
+    get:
+      summary: Retrieve document processing status
+      tags: [documents]
+      parameters:
+        - $ref: '#/components/parameters/DocumentId'
+      responses:
+        '200':
+          description: Document status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentStatus'
+
+  /officer/complaints:
+    get:
+      summary: Officer complaint queue
+      tags: [officer]
+      parameters:
+        - $ref: '#/components/parameters/Query'
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+      responses:
+        '200':
+          description: Queue items
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedQueueItem'
+
+  /officer/complaints/{complaintId}:
+    get:
+      summary: Full case detail for officer workspace
+      tags: [officer]
+      parameters:
+        - $ref: '#/components/parameters/ComplaintId'
+      responses:
+        '200':
+          description: Case detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseDetail'
+
+  /officer/complaints/{complaintId}/process:
+    post:
+      summary: Trigger/retry document processing and extraction
+      tags: [officer]
+      parameters:
+        - $ref: '#/components/parameters/ComplaintId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Processing triggered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcessingTriggered'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '503':
+          $ref: '#/components/responses/Error503'
+
+  /officer/complaints/{complaintId}/audit:
+    get:
+      summary: Audit timeline for a case
+      tags: [officer]
+      parameters:
+        - $ref: '#/components/parameters/ComplaintId'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+      responses:
+        '200':
+          description: Audit events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditEvent'
+
+  /officer/transactions/{transactionId}:
+    patch:
+      summary: Confirm, correct, or reject an extracted transaction
+      tags: [officer]
+      parameters:
+        - $ref: '#/components/parameters/TransactionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewTransactionRequest'
+      responses:
+        '200':
+          description: Transaction reviewed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewTransactionResponse'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '404':
+          $ref: '#/components/responses/Error404'
+
+components:
+  parameters:
+    ComplaintId:
+      name: complaintId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    DocumentId:
+      name: documentId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    TransactionId:
+      name: transactionId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Reference:
+      name: reference
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: '^ACC-\\d{4}-\\d{4}$'
+    Query:
+      name: q
+      in: query
+      schema:
+        type: string
+    Filter:
+      name: filter
+      in: query
+      schema:
+        type: string
+        enum: [all, high, awaiting]
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        default: 20
+        maximum: 100
+    Offset:
+      name: offset
+      in: query
+      schema:
+        type: integer
+        default: 0
+
+  responses:
+    Error400:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Error404:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Error409:
+      description: Conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Error413:
+      description: File too large
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Error415:
+      description: Unsupported media type
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Error503:
+      description: AI/provider unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status: { type: string, example: 'ok' }
+        service: { type: string, example: 'acc-api' }
+        version: { type: string, example: '1.0.0-mvp' }
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details:
+              type: object
+              additionalProperties:
+                type: string
+
+    CreateComplaintRequest:
+      type: object
+      required: [complainantName, advocateName, incidentSummary]
+      properties:
+        complainantName: { type: string }
+        complainantPhone: { type: string }
+        complainantEmail: { type: string }
+        complainantCounty: { type: string }
+        advocateName: { type: string }
+        advocateFirm: { type: string }
+        incidentSummary: { type: string }
+        claimedAmount: { type: string, example: '1450000.00' }
+        currency: { type: string, default: 'KES' }
+
+    CreateComplaintResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        reference: { type: string, example: 'ACC-2026-0419' }
+        status: { type: string }
+        createdAt: { type: string, format: 'date-time' }
+
+    TrackingResponse:
+      type: object
+      properties:
+        reference: { type: string }
+        status: { type: string }
+        advocateName: { type: string }
+        disputeCategory: { type: string }
+        assignedOfficer: { type: string }
+        submittedAt: { type: string, format: 'date-time' }
+        progress:
+          type: array
+          items:
+            type: object
+            properties:
+              stage: { type: string }
+              completed: { type: boolean }
+              active: { type: boolean }
+        actionRequested:
+          type: object
+          properties:
+            heading: { type: string }
+            message: { type: string }
+
+    UploadDocumentResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        complaintId: { type: string, format: uuid }
+        originalFilename: { type: string }
+        mimeType: { type: string }
+        sizeBytes: { type: integer }
+        processingStatus: { type: string }
+        createdAt: { type: string, format: 'date-time' }
+
+    Document:
+      allOf:
+        - $ref: '#/components/schemas/UploadDocumentResponse'
+        - type: object
+          properties:
+            ocrExcerpt: { type: string }
+
+    DocumentStatus:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        processingStatus: { type: string }
+        ocrStatus: { type: string }
+        ocrExcerpt: { type: string }
+        extractionMethod: { type: string, enum: [pdf_text, ocr, llm, manual] }
+        validationStatus: { type: string, enum: [valid, needs_review, invalid] }
+        failedReason: { type: string }
+
+    ExtractionMetadata:
+      type: object
+      properties:
+        model: { type: string }
+        extractionMethod: { type: string }
+        processedAt: { type: string, format: 'date-time' }
+        pageCount: { type: integer }
+        warnings:
+          type: array
+          items: { type: string }
+
+    ExtractionResult:
+      type: object
+      properties:
+        complaintId: { type: string, format: uuid }
+        documentId: { type: string, format: uuid }
+        transactions:
+          type: array
+          items: { $ref: '#/components/schemas/Transaction' }
+        metadata: { $ref: '#/components/schemas/ExtractionMetadata' }
+        overallStatus: { type: string, enum: [valid, needs_review, invalid] }
+
+    ProcessingTriggered:
+      type: object
+      properties:
+        complaintId: { type: string, format: uuid }
+        status: { type: string }
+        documentsQueued: { type: integer }
+
+    QueueItem:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        reference: { type: string }
+        complainantName: { type: string }
+        advocateName: { type: string }
+        primaryCategory: { type: string }
+        confidence: { type: number }
+        claimedAmount: { type: string }
+        currency: { type: string }
+        slaDueAt: { type: string, format: 'date-time' }
+        status: { type: string }
+        severity: { type: string }
+
+    Transaction:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        complaintId: { type: string, format: uuid }
+        documentId: { type: string, format: uuid }
+        transactionDate: { type: string, format: 'date' }
+        amount: { type: string }
+        currency: { type: string }
+        payer: { type: string }
+        payee: { type: string }
+        referenceText: { type: string }
+        sourcePage: { type: integer }
+        sourceExcerpt: { type: string }
+        extractionConfidence: { type: number, minimum: 0, maximum: 1 }
+        extractionMethod: { type: string, enum: [pdf_text, ocr, llm, manual] }
+        validationStatus: { type: string, enum: [valid, needs_review, invalid] }
+        reviewStatus: { type: string }
+        correctedAmount: { type: string }
+        reviewedBy: { type: string }
+        reviewedAt: { type: string, format: 'date-time' }
+
+    ReviewTransactionRequest:
+      type: object
+      required: [reviewStatus]
+      properties:
+        reviewStatus:
+          type: string
+          enum: [pending, confirmed, corrected, rejected]
+        correctedAmount: { type: string }
+        note: { type: string }
+
+    ReviewTransactionResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        reviewStatus: { type: string }
+        correctedAmount: { type: string }
+        reviewedBy: { type: string }
+        reviewedAt: { type: string, format: 'date-time' }
+        reconciliation:
+          $ref: '#/components/schemas/ReconciliationSummary'
+
+    ReconciliationSummary:
+      type: object
+      properties:
+        claimedAmount: { type: string }
+        verifiedTotal: { type: string }
+        difference: { type: string }
+        currency: { type: string }
+
+    ComplaintDetail:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        reference: { type: string }
+        complainantName: { type: string }
+        complainantPhone: { type: string }
+        complainantEmail: { type: string }
+        complainantCounty: { type: string }
+        advocateName: { type: string }
+        advocateFirm: { type: string }
+        incidentSummary: { type: string }
+        claimedAmount: { type: string }
+        currency: { type: string }
+        status: { type: string }
+        submittedAt: { type: string, format: 'date-time' }
+
+    CaseDetail:
+      type: object
+      properties:
+        complaint: { $ref: '#/components/schemas/ComplaintDetail' }
+        documents:
+          type: array
+          items: { $ref: '#/components/schemas/Document' }
+        transactions:
+          type: array
+          items: { $ref: '#/components/schemas/Transaction' }
+        reconciliation: { $ref: '#/components/schemas/ReconciliationSummary' }
+        auditEvents:
+          type: array
+          items: { $ref: '#/components/schemas/AuditEvent' }
+
+    AuditEvent:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        actorType: { type: string }
+        actorId: { type: string }
+        eventType: { type: string }
+        createdAt: { type: string, format: 'date-time' }
+        details: { type: object }
+
+    PaginatedDocument:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/Document' }
+        limit: { type: integer }
+        offset: { type: integer }
+        total: { type: integer }
+
+    PaginatedQueueItem:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/QueueItem' }
+        limit: { type: integer }
+        offset: { type: integer }
+        total: { type: integer }
+
+    PaginatedAuditEvent:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/AuditEvent' }
+        limit: { type: integer }
+        offset: { type: integer }
+        total: { type: integer }
