@@ -1,15 +1,54 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { MOCK_CASES } from '@/utils/constant'
+import { listComplaints } from '@/api/cases.jsx'
 
 export default function Complaints() {
   const [searchParams] = useSearchParams()
   const [query, setQuery] = useState(searchParams.get('q') || '')
+  const [data, setData] = useState([])
+  const [total, setTotal] = useState(0)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  const filtered = MOCK_CASES.filter((c) => {
-    const text = `${c.id} ${c.complainant.fullName} ${c.advocate.fullName}`.toLowerCase()
-    return !query || text.includes(query.toLowerCase())
-  })
+  useEffect(() => {
+    let cancelled = false
+    const load = async () => {
+      setLoading(true)
+      setError(null)
+      try {
+        const result = await listComplaints(query || undefined)
+        if (!cancelled) {
+          setData(result.items || [])
+          setTotal(result.total ?? (result.items || []).length)
+          setLoading(false)
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'Failed to load complaints')
+          setLoading(false)
+        }
+      }
+    }
+    load()
+    return () => { cancelled = true }
+  }, [query])
+
+  const handleRetry = () => {
+    setLoading(true)
+    setError(null)
+    listComplaints(query || undefined)
+      .then((result) => {
+        setData(result.items || [])
+        setTotal(result.total ?? (result.items || []).length)
+        setLoading(false)
+      })
+      .catch((err) => {
+        setError(err instanceof Error ? err.message : 'Failed to load complaints')
+        setLoading(false)
+      })
+  }
+
+  const statusLabel = (status) => status.replace(/_/g, ' ').toUpperCase()
 
   return (
     <div className="flex flex-col gap-xl">
@@ -38,59 +77,91 @@ export default function Complaints() {
         />
       </div>
 
-      <section aria-label="Complaints queue table" className="w-full bg-surface rounded-sm px-lg py-sm overflow-x-auto">
-        <table className="w-full border-collapse text-left">
-          <thead>
-            <tr className="border-b border-divider">
-              <th scope="col" className="py-md pr-md font-label text-label-md uppercase tracking-wide text-on-surface whitespace-nowrap">
-                CASE ID
-              </th>
-              <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface">
-                COMPLAINANT
-              </th>
-              <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface">
-                ADVOCATE
-              </th>
-              <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface text-right whitespace-nowrap">
-                CLAIM (KES)
-              </th>
-              <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface whitespace-nowrap">
-                STATUS
-              </th>
-              <th scope="col" className="py-md pl-md font-label text-label-md uppercase tracking-wide text-on-surface text-right whitespace-nowrap">
-                Open
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((c) => (
-              <tr key={c.id} className="border-b border-divider">
-                <td className="py-lg pr-md font-mono text-mono-md tabular-nums text-on-surface whitespace-nowrap">
-                  {c.id}
-                </td>
-                <td className="py-lg px-md font-body text-body-md text-on-surface">{c.complainant.fullName}</td>
-                <td className="py-lg px-md font-body text-body-md text-on-surface">{c.advocate.fullName}</td>
-                <td className="py-lg px-md font-mono text-mono-md tabular-nums text-on-surface text-right whitespace-nowrap">
-                  {c.claimAmountKes.toLocaleString()}
-                </td>
-                <td className="py-lg px-md whitespace-nowrap">
-                  <span className="inline-block font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border">
-                    {c.status.replace(/_/g, ' ').toUpperCase()}
-                  </span>
-                </td>
-                <td className="py-lg pl-md text-right whitespace-nowrap">
-                  <Link
-                    to={`/officer/cases/${c.id}`}
-                    className="font-body text-body-md text-on-surface underline underline-offset-4 hover:text-primary cursor-pointer"
-                  >
-                    Open →
-                  </Link>
-                </td>
+      {loading ? (
+        <p className="font-body text-body-md text-on-background">Loading complaints...</p>
+      ) : error ? (
+        <div className="bg-surface rounded-sm p-xl flex flex-col items-center gap-md">
+          <p className="font-body text-body-md text-on-surface">{error}</p>
+          <button
+            type="button"
+            onClick={handleRetry}
+            className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      ) : (
+        <section aria-label="Complaints queue table" className="w-full bg-surface rounded-sm px-lg py-sm overflow-x-auto">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-divider">
+                <th scope="col" className="py-md pr-md font-label text-label-md uppercase tracking-wide text-on-surface whitespace-nowrap">
+                  CASE ID
+                </th>
+                <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface">
+                  COMPLAINANT
+                </th>
+                <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface">
+                  ADVOCATE
+                </th>
+                <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface text-right whitespace-nowrap">
+                  CLAIM (KES)
+                </th>
+                <th scope="col" className="py-md px-md font-label text-label-md uppercase tracking-wide text-on-surface whitespace-nowrap">
+                  STATUS
+                </th>
+                <th scope="col" className="py-md pl-md font-label text-label-md uppercase tracking-wide text-on-surface text-right whitespace-nowrap">
+                  Open
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+            </thead>
+            <tbody>
+              {data.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="py-xl text-center font-body text-body-md text-on-surface/70">
+                    No cases found
+                  </td>
+                </tr>
+              ) : (
+                data.map((item) => {
+                  const label = statusLabel(item.status)
+                  return (
+                    <tr key={item.id} className="border-b border-divider">
+                      <td className="py-lg pr-md font-mono text-mono-md tabular-nums text-on-surface whitespace-nowrap">
+                        {item.reference}
+                      </td>
+                      <td className="py-lg px-md font-body text-body-md text-on-surface">
+                        {item.complainantName}
+                      </td>
+                      <td className="py-lg px-md font-body text-body-md text-on-surface">
+                        {item.advocateName}
+                      </td>
+                      <td className="py-lg px-md font-mono text-mono-md tabular-nums text-on-surface text-right whitespace-nowrap">
+                        {item.claimedAmount.toLocaleString()}
+                      </td>
+                      <td className="py-lg px-md whitespace-nowrap">
+                        <span
+                          className="inline-block font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border"
+                        >
+                          {label}
+                        </span>
+                      </td>
+                      <td className="py-lg pl-md text-right whitespace-nowrap">
+                        <Link
+                          to={`/officer/cases/${item.id}`}
+                          className="font-body text-body-md text-on-surface underline underline-offset-4 hover:text-primary cursor-pointer"
+                        >
+                          Open →
+                        </Link>
+                      </td>
+                    </tr>
+                  )
+                })
+              )}
+            </tbody>
+          </table>
+        </section>
+      )}
     </div>
   )
 }

@@ -1,25 +1,51 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Dashboard from '@/pages/acc-officer/Dashboard'
 import { MOCK_CASES, OFFICER_KPIS } from '@/utils/constant'
 
-// Verify that mock data is used as fallback when API is unavailable
+vi.mock('@/api/cases.jsx', () => ({
+  listComplaints: vi.fn(),
+}))
+
+import { listComplaints } from '@/api/cases.jsx'
+const mockListComplaints = vi.mocked(listComplaints)
+
+// Verify mock data renders correctly through the API layer
 describe('Mock-data fallback strategy', () => {
   beforeEach(() => {
-    vi.clearAllMocks()
+    mockListComplaints.mockReset()
   })
 
   afterEach(() => {
     vi.restoreAllMocks()
   })
 
-  it('Dashboard renders from MOCK_CASES when no API available', () => {
+  it('Dashboard renders mock case data when API returns MOCK_CASES-derived items', async () => {
+    const items = MOCK_CASES.map((c) => ({
+      id: c.id,
+      reference: c.id,
+      complainantName: c.complainant.fullName,
+      advocateName: c.advocate.fullName,
+      primaryCategory: c.aiClassification.primaryCategory,
+      confidence: c.aiClassification.confidence,
+      claimedAmount: String(c.claimAmountKes),
+      currency: 'KES',
+      slaDueAt: c.slaDueAt,
+      status: c.status,
+      severity: c.severity,
+    }))
+    mockListComplaints.mockResolvedValue({ items, limit: 20, offset: 0, total: items.length })
+
     render(
       <MemoryRouter>
         <Dashboard />
       </MemoryRouter>
     )
+
+    await waitFor(() => {
+      expect(screen.getByText('ACC-2026-0419')).toBeInTheDocument()
+    })
 
     // All mock cases should appear in the table
     MOCK_CASES.forEach((c) => {
