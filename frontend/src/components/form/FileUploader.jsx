@@ -8,14 +8,14 @@ export default function FileUploader({ files, onRemove, onAdd }) {
   }
 
   return (
-    <section aria-label="Upload supporting files" className="bg-surface border border-border rounded-sm p-md flex flex-col gap-md">
+    <section aria-label="Upload supporting files" className="bg-surface border border-border rounded-sm p-md min-h-[168px] flex flex-col justify-between gap-md">
       <div className="flex flex-col gap-xs">
         <h2 className="font-title text-title-md text-on-surface">Add a document or photo</h2>
         <p className="font-body text-body-sm text-muted">
           Allowed: PDF, JPG, or PNG. Max 10 MB per file.
         </p>
       </div>
-      <label className="min-h-[52px] w-fit self-start bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus-within:outline-none focus-within:ring-2 focus-within:ring-primary">
+      <label className="min-h-[52px] w-fit self-end bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus-within:outline-none focus-within:ring-2 focus-within:ring-primary">
         Attach files
         <input
           aria-label="Files"
