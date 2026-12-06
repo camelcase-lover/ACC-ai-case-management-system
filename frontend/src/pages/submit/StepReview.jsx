@@ -96,7 +96,7 @@ export default function StepReview({ formData, files, errors, onEdit, onToggleDe
           {strings.declaration}
         </span>
       </label>
-      {errors?.declaration && <p role="alert" className="font-body text-body-sm text-error">{errors.declaration}</p>}
+      {errors?.declaration && <p role="alert" className="font-body text-body-sm text-error" style={{ color: "#B91C1C" }}>{errors.declaration}</p>}
     </main>
   )
 }
