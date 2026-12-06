@@ -11,10 +11,10 @@ This log tracks the responsive UI repair on the `frontend` branch. Each phase is
 - [ ] Phase 1 — Restore a single API-backed complaint workflow; retain the existing field model, validation, navigation, evidence upload, and backend payload.
 - [ ] Phase 2 — Integrate the Stitch mobile presentation at mobile widths and provide a deliberate desktop presentation at larger widths.
 - [ ] Phase 3 — Restore sensible desktop layout constraints in public/officer shells without breaking tablet/mobile layouts.
-- [ ] Phase 4 — Audit dashboard, cases, complaints, and case workspace for unintended desktop regressions; preserve existing functionality.
+- [ ] Phase 4 — Audit dashboard, cases, complaints, and case workspace for unintended desktop regressions; preserve existing functionality.\n  - Audit performed: Dashboard and Complaints tables are wrapped in horizontal overflow containers; CaseWorkspace retains a responsive `grid-cols-1 lg:grid-cols-12` split layout and its tabs/actions. No safe functional edits justified from source review alone; preserve these pages pending browser verification.
 - [ ] Phase 5 — Run available lint, tests, and production build; fix regressions and document any verification gaps.
 
-## Commit log
+## Current execution status\n- Working branch: `repair/responsive-ui` (created from `frontend`).\n- Phase 1 is blocked on an API contract/product decision: the current OpenAPI schema cannot persist all fields from the legacy form. The Stitch form also fakes success and does not upload files.\n- No application source files have been changed. Only this progress log has been committed on the repair branch.\n- The GitHub connector can edit repository files but this session has no checked-out project runtime, so npm lint/tests/build and viewport/browser verification cannot be run here. Do not mark implementation phases complete without those checks.\n\n## Commit log
 | Phase | Commit | Verification |
 |---|---|---|
-| Progress tracker | To be recorded | Tracker created |
+| Progress tracker | `aadacc4` | Tracker created on `frontend` |\n| Contract/audit update | `e0859ad` | OpenAPI contract and form/API mismatches documented |
