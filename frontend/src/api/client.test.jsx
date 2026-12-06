@@ -102,7 +102,7 @@ describe('api/client.jsx - shared fetch client', () => {
     it('lets the browser set the multipart boundary for FormData uploads', async () => {
       fetch.mockResolvedValueOnce(new Response(JSON.stringify({ id: 'doc-1' }), { status: 201 }))
       const form = new FormData()
-      form.append('file', new Blob(['evidence'], { type: 'application/pdf' }), 'evidence.pdf')
+      form.append('file', 'evidence.pdf')
 
       await request('http://localhost:8000/api/v1/upload', { method: 'POST', body: form })
 
