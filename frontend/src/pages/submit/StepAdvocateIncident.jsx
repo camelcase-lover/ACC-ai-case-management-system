@@ -38,18 +38,10 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
         <FormField
           id="disputeCategory"
           label={strings.disputeCategory}
-          type="select"
+          placeholder="e.g. Withholding client funds"
           value={formData.disputeCategory || ''}
           onChange={(e) => onChange('disputeCategory', e.target.value)}
-        >
-          <option value="">{strings.selectDisputeCategory}</option>
-          <option value="withholding_client_funds">{strings.categoryWithholdingFunds}</option>
-          <option value="professional_misconduct">{strings.categoryProfessionalMisconduct}</option>
-          <option value="negligence">{strings.categoryNegligence}</option>
-          <option value="overcharging_fees">{strings.categoryOverchargingFees}</option>
-          <option value="conflict_of_interest">{strings.categoryConflictOfInterest}</option>
-          <option value="other">{strings.categoryOther}</option>
-        </FormField>
+        />
         <FormField
           id="claimedAmount"
           label={strings.claimedAmount}
