@@ -11,7 +11,7 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
           Name the advocate and describe what happened under Section 53.
         </p>
       </div>
-      <form className="flex flex-col gap-md" noValidate>
+      <form className="grid grid-cols-1 md:grid-cols-2 gap-md" noValidate>
         <FormField
           id="advocateName"
           label={strings.advocateName}
@@ -68,6 +68,7 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
         />
         <FormField
           id="description"
+          className="md:col-span-2"
           label={strings.whatHappened}
           type="textarea"
           rows="4"
