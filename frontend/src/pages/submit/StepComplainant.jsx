@@ -1,14 +1,5 @@
 import FormField from '@/components/form/FormField'
 
-const COUNTIES = [
-  { value: 'Nairobi', label: 'nairobi' },
-  { value: 'Mombasa', label: 'mombasa' },
-  { value: 'Kisumu', label: 'kisumu' },
-  { value: 'Nakuru', label: 'nakuru' },
-  { value: 'Kiambu', label: 'kiambu' },
-  { value: 'Uasin Gishu', label: 'uasinGishu' },
-]
-
 export default function StepComplainant({ formData, errors, onChange, strings }) {
   return (
     <main className="flex-1 px-md py-md flex flex-col gap-lg">
@@ -56,18 +47,10 @@ export default function StepComplainant({ formData, errors, onChange, strings })
           id="county"
           label={strings.county}
           hint={strings.countyHint}
-          type="select"
+          placeholder="e.g. Nairobi"
           value={formData.county || ''}
           onChange={(e) => onChange('county', e.target.value)}
-          error={errors.county}
-        >
-          <option value="">{strings.selectCounty}</option>
-          {COUNTIES.map((c) => (
-            <option key={c.value} value={c.value}>
-              {strings[c.label]}
-            </option>
-          ))}
-        </FormField>
+        />
       </form>
     </main>
   )
