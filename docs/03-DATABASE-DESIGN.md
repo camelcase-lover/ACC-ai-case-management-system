@@ -28,6 +28,9 @@ Purpose: the case record. One row per complaint.
 | complainant_county | text | YES | | |
 | advocate_name | text | NO | | |
 | advocate_firm | text | YES | | |
+| advocate_lsk_number | text | YES | | preserve leading zeros and formatting |
+| dispute_category | text | YES | | complainant-selected category |
+| incident_date | date | YES | | date the reported incident occurred |
 | incident_summary | text | NO | | |
 | claimed_amount | numeric | YES | | |
 | currency | text | NO | 'KES' | |
