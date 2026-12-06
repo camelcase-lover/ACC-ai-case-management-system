@@ -34,7 +34,7 @@ export default function DocumentUpload({ onUpload, acceptedTypes = ALLOWED_TYPES
 
   return (
     <div className="flex flex-col gap-sm">
-      <label className="w-full bg-surface rounded-sm px-lg py-xl flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-state-change ease-state-change hover:opacity-90">
+      <label className="w-full bg-surface rounded-sm px-sm py-lg md:px-lg md:py-xl flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-state-change ease-state-change hover:opacity-90">
         <span className="font-body text-body-md text-on-surface">Upload supporting PDFs, payment receipts, or audio recordings</span>
         <input type="file" multiple className="sr-only" onChange={(e) => handleFiles(e.target.files)} />
       </label>
@@ -46,7 +46,7 @@ export default function DocumentUpload({ onUpload, acceptedTypes = ALLOWED_TYPES
       )}
 
       {files.length > 0 && (
-        <div className="w-full bg-surface rounded-sm px-md">
+        <div className="w-full bg-surface rounded-sm px-md overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <tbody>
               {files.map((f, idx) => (
@@ -59,7 +59,7 @@ export default function DocumentUpload({ onUpload, acceptedTypes = ALLOWED_TYPES
                     <button
                       type="button"
                       onClick={() => removeFile(idx)}
-                      className="text-on-surface font-mono text-mono-sm underline underline-offset-4 hover:text-primary cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center text-on-surface font-mono text-mono-sm underline underline-offset-4 hover:text-primary cursor-pointer"
                     >
                       Remove
                     </button>

@@ -15,7 +15,7 @@ export default function PublicLayout() {
   return (
     <LanguageProvider>
       <header className="w-full bg-background border-b border-divider">
-        <div className="w-full max-w-7xl mx-auto px-xl py-md flex flex-col md:flex-row md:items-center md:justify-between gap-md">
+        <div className="w-full max-w-7xl mx-auto px-md py-md md:px-xl flex flex-col md:flex-row md:items-center md:justify-between gap-md">
           <div className="flex flex-col gap-xs">
             <span className="font-label text-label-lg tracking-wide uppercase text-on-background">
               ADVOCATES COMPLAINTS COMMISSION
@@ -25,15 +25,15 @@ export default function PublicLayout() {
             </span>
           </div>
 
-          <nav aria-label="Primary" className="flex items-center gap-xl">
+          <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-lg gap-y-sm md:gap-xl">
             {PUBLIC_NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   isActive
-                    ? 'font-label text-label-md text-on-background border-b-2 border-primary pb-xs'
-                    : 'font-body text-body-md text-on-background pb-xs hover:underline underline-offset-4'
+                    ? 'font-label text-label-md text-on-background border-b-2 border-primary pb-xs min-h-[44px] inline-flex items-center'
+                    : 'font-body text-body-md text-on-background pb-xs hover:underline underline-offset-4 min-h-[44px] inline-flex items-center'
                 }
               >
                 {item.label}
@@ -41,11 +41,11 @@ export default function PublicLayout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-lg">
+          <div className="flex items-center gap-lg flex-wrap">
             <LanguageSwitcher />
             <Link
               to="/officer/dashboard"
-              className="bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+              className="bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-label text-label-md min-h-[44px] inline-flex items-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
             >
               Officer Portal
             </Link>
@@ -53,7 +53,7 @@ export default function PublicLayout() {
         </div>
       </header>
 
-      <main className="w-full mx-auto px-lg py-2xl flex-1" style={{ maxWidth: '100%' }}>
+      <main className="w-full mx-auto px-md py-xl md:px-lg md:py-2xl flex-1" style={{ maxWidth: '100%' }}>
         <Outlet />
       </main>
     </LanguageProvider>

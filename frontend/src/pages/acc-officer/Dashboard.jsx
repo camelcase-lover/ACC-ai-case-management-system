@@ -70,7 +70,7 @@ export default function Dashboard() {
 
         <button
           type="button"
-          className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+          className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
         >
           + Log Manual Intake
         </button>
@@ -88,7 +88,7 @@ export default function Dashboard() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search case ID or advocate..."
-            className="w-full md:w-72 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            className="w-full md:w-72 min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
           />
         </div>
 
@@ -98,7 +98,7 @@ export default function Dashboard() {
             role="tab"
             aria-selected={filter === 'all'}
             onClick={() => setFilter('all')}
-            className={`font-label text-label-md border-b-2 inline-flex items-center cursor-pointer ${
+            className={`font-label text-label-md border-b-2 inline-flex items-center cursor-pointer min-h-[44px] ${
               filter === 'all' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
             }`}
           >
@@ -109,7 +109,7 @@ export default function Dashboard() {
             role="tab"
             aria-selected={filter === 'high'}
             onClick={() => setFilter('high')}
-            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer ${
+            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer min-h-[44px] ${
               filter === 'high' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
             }`}
           >
@@ -120,7 +120,7 @@ export default function Dashboard() {
             role="tab"
             aria-selected={filter === 'awaiting'}
             onClick={() => setFilter('awaiting')}
-            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer ${
+            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer min-h-[44px] ${
               filter === 'awaiting' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
             }`}
           >
@@ -138,7 +138,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={handleRetry}
-            className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+            className="shrink-0 min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
           >
             Retry
           </button>

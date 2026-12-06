@@ -125,7 +125,7 @@ export default function CaseWorkspace() {
           <p className="font-body text-body-md text-on-surface">Unable to load case.</p>
           <button
             type="button"
-            className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+            className="shrink-0 min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
             onClick={() => refetch()}
           >
             Retry
@@ -147,7 +147,7 @@ export default function CaseWorkspace() {
             <button
               type="button"
               disabled={loading}
-              className="shrink-0 mt-md bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="shrink-0 w-full lg:w-auto mt-md min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Issue Notice
             </button>
@@ -161,7 +161,7 @@ export default function CaseWorkspace() {
                   role="tab"
                   aria-selected={leftTab === 'brief'}
                   onClick={() => setLeftTab('brief')}
-                  className={`font-label text-label-md border-b-2 pb-sm cursor-pointer transition-colors duration-state-change ease-state-change ${
+                  className={`font-label text-label-md border-b-2 pb-sm cursor-pointer min-h-[44px] inline-flex items-center transition-colors duration-state-change ease-state-change ${
                     leftTab === 'brief' ? 'text-on-surface border-primary' : 'text-on-surface border-transparent hover:underline underline-offset-4'
                   }`}
                 >
@@ -172,7 +172,7 @@ export default function CaseWorkspace() {
                   role="tab"
                   aria-selected={leftTab === 'evidence'}
                   onClick={() => setLeftTab('evidence')}
-                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer transition-colors duration-state-change ease-state-change ${
+                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer min-h-[44px] inline-flex items-center transition-colors duration-state-change ease-state-change ${
                     leftTab === 'evidence' ? 'text-on-surface border-primary' : 'text-on-surface border-transparent hover:underline underline-offset-4'
                   }`}
                 >
@@ -183,7 +183,7 @@ export default function CaseWorkspace() {
                   role="tab"
                   aria-selected={leftTab === 'notes'}
                   onClick={() => setLeftTab('notes')}
-                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer transition-colors duration-state-change ease-state-change ${
+                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer min-h-[44px] inline-flex items-center transition-colors duration-state-change ease-state-change ${
                     leftTab === 'notes' ? 'text-on-surface border-primary' : 'text-on-surface border-transparent hover:underline underline-offset-4'
                   }`}
                 >
@@ -223,11 +223,11 @@ export default function CaseWorkspace() {
                       value={newNote}
                       onChange={(e) => setNewNote(e.target.value)}
                       placeholder="Add an investigation note..."
-                      className="w-full bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                      className="w-full min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
                     />
                     <button
                       type="submit"
-                      className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+                      className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
                     >
                       Add Note
                     </button>
@@ -243,7 +243,7 @@ export default function CaseWorkspace() {
                   role="tab"
                   aria-selected={rightTab === 'triage'}
                   onClick={() => setRightTab('triage')}
-                  className={`font-label text-label-md border-b-2 pb-sm cursor-pointer transition-colors duration-state-change ease-state-change ${
+                  className={`font-label text-label-md border-b-2 pb-sm cursor-pointer min-h-[44px] inline-flex items-center transition-colors duration-state-change ease-state-change ${
                     rightTab === 'triage' ? 'text-on-surface border-primary' : 'text-on-surface border-transparent hover:underline underline-offset-4'
                   }`}
                 >
@@ -254,7 +254,7 @@ export default function CaseWorkspace() {
                   role="tab"
                   aria-selected={rightTab === 'rag'}
                   onClick={() => setRightTab('rag')}
-                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer transition-colors duration-state-change ease-state-change ${
+                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer min-h-[44px] inline-flex items-center transition-colors duration-state-change ease-state-change ${
                     rightTab === 'rag' ? 'text-on-surface border-primary' : 'text-on-surface border-transparent hover:underline underline-offset-4'
                   }`}
                 >
@@ -265,7 +265,7 @@ export default function CaseWorkspace() {
                   role="tab"
                   aria-selected={rightTab === 'precedents'}
                   onClick={() => setRightTab('precedents')}
-                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer transition-colors duration-state-change ease-state-change ${
+                  className={`font-body text-body-md border-b-2 pb-sm cursor-pointer min-h-[44px] inline-flex items-center transition-colors duration-state-change ease-state-change ${
                     rightTab === 'precedents' ? 'text-on-surface border-primary' : 'text-on-surface border-transparent hover:underline underline-offset-4'
                   }`}
                 >
@@ -340,14 +340,14 @@ export default function CaseWorkspace() {
                                   setCorrections({ ...corrections, [tx.id]: e.target.value })
                                 }
                                 placeholder="Corrected amount"
-                                className="w-full md:w-48 bg-surface text-on-surface border border-border rounded-sm px-md font-mono text-mono-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                                className="w-full md:w-48 min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-md font-mono text-mono-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
                               />
                               <div className="flex flex-col gap-xs sm:flex-row">
                                 <button
                                   type="button"
                                   disabled={reviewingId === tx.id}
                                   onClick={() => handleReviewTransaction(tx.id, 'confirmed')}
-                                  className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                  className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                   Confirm
                                 </button>
@@ -355,7 +355,7 @@ export default function CaseWorkspace() {
                                   type="button"
                                   disabled={reviewingId === tx.id}
                                   onClick={() => handleReviewTransaction(tx.id, 'corrected')}
-                                  className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                  className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                   Correct
                                 </button>
@@ -363,7 +363,7 @@ export default function CaseWorkspace() {
                                   type="button"
                                   disabled={reviewingId === tx.id}
                                   onClick={() => handleReviewTransaction(tx.id, 'rejected')}
-                                  className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                  className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                   Reject
                                 </button>
