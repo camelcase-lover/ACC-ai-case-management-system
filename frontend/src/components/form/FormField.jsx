@@ -17,9 +17,10 @@ export default function FormField({
   onChange,
   rows,
   name,
+  className = '',
 }) {
   return (
-    <label className="flex flex-col gap-xs w-full">
+    <label className={`flex flex-col gap-xs w-full ${className}`}>
       <span className="font-label text-label-lg text-on-background">{label}</span>
       {children ? (
         type === 'select' ? (
