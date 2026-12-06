@@ -99,9 +99,6 @@ Request JSON:
   "complainantCounty": "Nairobi",
   "advocateName": "Adv. Kelvin Ochieng Otieno",
   "advocateFirm": "Otieno & Associates Advocates",
-  "advocateLskNumber": "P.105/12345",
-  "disputeCategory": "Withholding Client Funds",
-  "incidentDate": "2026-07-14",
   "incidentSummary": "Land sale proceeds withheld...",
   "claimedAmount": "1450000.00",
   "currency": "KES"
@@ -110,8 +107,6 @@ Request JSON:
 
 Validation:
 - `complainantName`, `advocateName`, `incidentSummary` required
-- `advocateLskNumber`, `disputeCategory`, and `incidentDate` are optional for backward compatibility; when supplied, the date must be a valid `YYYY-MM-DD` date
-- `advocateLskNumber` is stored as text (not numeric) so leading zeros and formatting are preserved
 - `claimedAmount` optional; if present, valid decimal >= 0
 - `currency` optional; default `KES`
 - phone/email optional but must be valid format if provided
@@ -358,9 +353,6 @@ Response (200):
     "complainantPhone": "+254 712 348 910",
     "advocateName": "Adv. Kelvin Ochieng Otieno",
     "advocateFirm": "Otieno & Associates Advocates",
-    "advocateLskNumber": "P.105/12345",
-    "disputeCategory": "Withholding Client Funds",
-    "incidentDate": "2026-07-14",
     "incidentSummary": "...",
     "claimedAmount": "1450000.00",
     "currency": "KES",
