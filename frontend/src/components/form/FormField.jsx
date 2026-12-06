@@ -1,8 +1,4 @@
-const ErrorIcon = () => (
-  <svg className="h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-  </svg>
-)
+import { X } from 'lucide-react'
 
 export default function FormField({
   id,
@@ -89,7 +85,7 @@ export default function FormField({
           )}
           {error && (
             <span id={`${id}-error`} role="alert" className="inline-flex items-center gap-xs font-body text-body-sm text-error">
-              <ErrorIcon />
+              <X aria-hidden="true" size={16} strokeWidth={2} className="shrink-0" />
               <span>{error}</span>
             </span>
           )}
