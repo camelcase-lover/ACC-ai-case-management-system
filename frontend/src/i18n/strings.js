@@ -1,5 +1,5 @@
 const strings = {
-  en: {
+  EN: {
     accMark: 'ACC KENYA',
     accSubtitle: 'Advocates Complaints Commission',
     langEn: 'EN',
@@ -83,7 +83,7 @@ const strings = {
     errorPhone: 'Enter a valid phone number.',
     declarationRequired: 'Please confirm the declaration before submitting.',
   },
-  sw: {
+  SW: {
     accMark: 'ACC KENYA',
     accSubtitle: 'Kamati ya Wasumbushi wa Wakili',
     langEn: 'EN',
