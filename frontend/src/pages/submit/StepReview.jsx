@@ -49,7 +49,7 @@ export default function StepReview({ formData, files, errors, onEdit, onToggleDe
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Dispute Category</dt>
-            <dd className="font-body text-body-md text-on-surface">{formData.disputeCategory ? formData.disputeCategory.replaceAll('_', ' ') : '—'}</dd>
+            <dd className="font-body text-body-md text-on-surface">{formData.disputeCategory || '—'}</dd>
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Disputed Amount (KES)</dt>
