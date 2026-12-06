@@ -348,6 +348,16 @@ components:
         complainantCounty: { type: string }
         advocateName: { type: string }
         advocateFirm: { type: string }
+        advocateLskNumber:
+          type: string
+          description: Advocate's Law Society of Kenya practising certificate number, stored as text to preserve formatting.
+        disputeCategory:
+          type: string
+          description: Complaint category selected by the complainant.
+        incidentDate:
+          type: string
+          format: date
+          description: Date the reported incident occurred (YYYY-MM-DD).
         incidentSummary: { type: string }
         claimedAmount: { type: string, example: '1450000.00' }
         currency: { type: string, default: 'KES' }
