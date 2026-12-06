@@ -99,6 +99,9 @@ Request JSON:
   "complainantCounty": "Nairobi",
   "advocateName": "Adv. Kelvin Ochieng Otieno",
   "advocateFirm": "Otieno & Associates Advocates",
+  "advocateLskNumber": "P.105/12345",
+  "disputeCategory": "Withholding Client Funds",
+  "incidentDate": "2026-07-14",
   "incidentSummary": "Land sale proceeds withheld...",
   "claimedAmount": "1450000.00",
   "currency": "KES"
