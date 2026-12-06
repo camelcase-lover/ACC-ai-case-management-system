@@ -34,7 +34,7 @@ export default function StepSheet({ open, onClose, currentStep, strings, onSelec
         className="fixed inset-0 z-40 bg-on-background/50"
         onClick={handleBackdropClick}
       />
-      <div ref={sheetRef} role="dialog" aria-modal="true" aria-labelledby="step-sheet-title" className="bg-surface text-on-surface border-t border-border w-full flex flex-col">
+      <div ref={sheetRef} role="dialog" aria-modal="true" aria-labelledby="step-sheet-title" className="fixed bottom-0 left-0 right-0 z-50 max-h-[80vh] overflow-y-auto bg-surface text-on-surface border-t border-border w-full flex flex-col rounded-t-lg">
         <header className="px-md py-sm border-b border-divider flex items-center justify-between">
           <h2 id="step-sheet-title" className="font-title text-title-md text-on-surface">{strings.complaintSteps || 'Complaint Steps'}</h2>
           <button
