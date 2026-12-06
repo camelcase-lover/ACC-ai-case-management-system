@@ -5,7 +5,7 @@ This log tracks the responsive UI repair on the `frontend` branch. Each phase is
 ## Baseline
 - [x] Confirm branch history and identify the Stitch route swap as the responsive regression.
 - [x] Compare the legacy API-backed complaint form with the Stitch mobile form.
-- [ ] Inspect supporting form components, API contracts, layout wrappers, and tests before implementation.
+- [x] Inspect supporting form components, API contracts, layout wrappers, and tests before implementation.\n\n### Contract findings\n- The OpenAPI contract only accepts `complainantName`, `complainantPhone`, `complainantEmail`, `complainantCounty`, `advocateName`, `advocateFirm`, `incidentSummary`, `claimedAmount`, and `currency`.\n- The pre-Stitch form collects LSK number, dispute category, and incident date, but sends unsupported/mismatched keys (`lskNumber`, `category`, `incidentDate`, `firmName`). Those values are not persisted by the documented API.\n- The Stitch form collects ID number, but does not call the API at all; it fabricates a reference and drops actual File objects before upload.\n- A correct end-to-end repair cannot claim to preserve those extra fields until the backend contract is extended or product requirements explicitly decide they are not submitted. No form payload will be silently changed to discard them.
 
 ## Repair phases
 - [ ] Phase 1 — Restore a single API-backed complaint workflow; retain the existing field model, validation, navigation, evidence upload, and backend payload.
