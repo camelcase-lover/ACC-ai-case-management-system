@@ -35,7 +35,7 @@ export default function LegalAssistant({ seed }) {
         />
         <button
           type="submit"
-          className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+          className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
         >
           Ask
         </button>
