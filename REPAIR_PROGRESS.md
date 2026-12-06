@@ -7,6 +7,15 @@ This log tracks the responsive UI repair on the `frontend` branch. Each phase is
 - [x] Compare the legacy API-backed complaint form with the Stitch mobile form.
 - [x] Inspect supporting form components, API contracts, layout wrappers, and tests before implementation.\n\n### Contract findings\n- The OpenAPI contract only accepts `complainantName`, `complainantPhone`, `complainantEmail`, `complainantCounty`, `advocateName`, `advocateFirm`, `incidentSummary`, `claimedAmount`, and `currency`.\n- The pre-Stitch form collects LSK number, dispute category, and incident date, but sends unsupported/mismatched keys (`lskNumber`, `category`, `incidentDate`, `firmName`). Those values are not persisted by the documented API.\n- The Stitch form collects ID number, but does not call the API at all; it fabricates a reference and drops actual File objects before upload.\n- A correct end-to-end repair cannot claim to preserve those extra fields until the backend contract is extended or product requirements explicitly decide they are not submitted. No form payload will be silently changed to discard them.
 
+
+
+### Approved API contract extension
+- [x] User approved persisting the legacy form's LSK number, dispute category, and incident date.
+- [x] Extended `CreateComplaintRequest` and officer `ComplaintDetail` in `docs/api/openapi.yaml` with `advocateLskNumber`, `disputeCategory`, and `incidentDate`.
+- [x] Updated `docs/04-API-CONTRACT.md` and `docs/03-DATABASE-DESIGN.md` to define the fields and validation.
+- [x] Added additive PostgreSQL migration `docs/database/migrations/002_complaint_intake_metadata.sql`; fields are nullable for existing records and older clients.
+- [ ] Backend persistence implementation and migration execution remain pending: repository contains only the Rust Hello World placeholder; FastAPI is specified in `docs/08-BACKEND-IMPLEMENTATION.md` but no FastAPI service is present.
+
 ## Repair phases
 - [ ] Phase 1 — Restore a single API-backed complaint workflow; retain the existing field model, validation, navigation, evidence upload, and backend payload.
 - [ ] Phase 2 — Integrate the Stitch mobile presentation at mobile widths and provide a deliberate desktop presentation at larger widths.
