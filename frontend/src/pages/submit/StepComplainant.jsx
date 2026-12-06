@@ -31,16 +31,6 @@ export default function StepComplainant({ formData, errors, onChange, strings })
           error={errors.fullName}
         />
         <FormField
-          id="idNumber"
-          label={strings.idNumber}
-          hint={strings.idNumberHint}
-          inputMode="numeric"
-          placeholder="e.g. 29481052"
-          value={formData.idNumber || ''}
-          onChange={(e) => onChange('idNumber', e.target.value)}
-          error={errors.idNumber}
-        />
-        <FormField
           id="phone"
           label={strings.phoneNumber}
           hint={strings.phoneNumberHint}
