@@ -46,7 +46,6 @@ export default function SubmitComplaint() {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [reference, setReference] = useState(null)
-  const [saved, setSaved] = useState(null)
   const [copyState, setCopyState] = useState('idle')
   const [submissionError, setSubmissionError] = useState(null)
   const [uploadError, setUploadError] = useState(null)
@@ -136,11 +135,6 @@ export default function SubmitComplaint() {
     } finally {
       setSubmitting(false)
     }
-  }
-
-  const handleSaveDraft = () => {
-    setSaved(i18n.savedJustNow)
-    window.setTimeout(() => setSaved(null), 2000)
   }
 
   const handleBack = () => {
@@ -292,12 +286,9 @@ export default function SubmitComplaint() {
         <StickyActionBar
           primaryLabel={submitting ? i18n.submitting : currentStep === 4 ? i18n.submitComplaintBtn : i18n.continue}
           onPrimary={handleContinue}
-          saveDraftLabel={i18n.saveDraft}
-          onSaveDraft={handleSaveDraft}
           backLabel={i18n.back}
           onBack={handleBack}
           showBack={currentStep > 1}
-          saved={saved}
           primaryDisabled={submitting}
         />
       </div>
@@ -307,9 +298,6 @@ export default function SubmitComplaint() {
           {i18n.back}
         </button>
         <div className="flex items-center gap-md">
-          <button type="button" onClick={handleSaveDraft} className="min-h-[48px] px-lg underline underline-offset-4">
-            {saved || i18n.saveDraft}
-          </button>
           <button type="button" onClick={handleContinue} disabled={submitting} className="min-h-[48px] px-xl bg-primary text-on-primary border border-primary rounded-sm disabled:opacity-50">
             {submitting ? i18n.submitting : currentStep === 4 ? i18n.submitComplaintBtn : i18n.continue}
           </button>
