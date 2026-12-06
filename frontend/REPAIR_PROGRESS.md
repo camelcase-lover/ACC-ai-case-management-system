@@ -1,31 +1,75 @@
-# Frontend UI Repair Progress
+# Frontend Responsive Repair
 
-This log tracks the responsive UI repair on the `frontend` branch. Each phase is checked only after its implementation, verification, and commit are complete.
+Scope: **frontend/** only. Backend implementation, API schemas, database design, and migrations belong to the backend developer. The frontend sends the agreed complaint fields using the API property names and expects the backend to implement them.
 
 ## Baseline
-- [x] Confirm branch history and identify the Stitch route swap as the responsive regression.
-- [x] Compare the legacy API-backed complaint form with the Stitch mobile form.
-- [x] Inspect supporting form components, API contracts, layout wrappers, and tests before implementation.\n\n### Contract findings\n- The OpenAPI contract only accepts `complainantName`, `complainantPhone`, `complainantEmail`, `complainantCounty`, `advocateName`, `advocateFirm`, `incidentSummary`, `claimedAmount`, and `currency`.\n- The pre-Stitch form collects LSK number, dispute category, and incident date, but sends unsupported/mismatched keys (`lskNumber`, `category`, `incidentDate`, `firmName`). Those values are not persisted by the documented API.\n- The Stitch form collects ID number, but does not call the API at all; it fabricates a reference and drops actual File objects before upload.\n- A correct end-to-end repair cannot claim to preserve those extra fields until the backend contract is extended or product requirements explicitly decide they are not submitted. No form payload will be silently changed to discard them.
 
+- [x] Identified the route swap that made the Stitch mobile form render at every viewport.
+- [x] Compared the pre-Stitch API-backed form and Stitch form field models, validation, navigation, evidence handling, and API payloads.
+- [x] Confirmed the old payload used mismatched keys and the Stitch form generated a fake reference without calling the API.
+- [x] Moved this tracker into `frontend/`; repair work is scoped to this folder.
 
+## Phase 1 — One API-backed complaint workflow
 
-### Approved API contract extension
-- [x] User approved persisting the legacy form's LSK number, dispute category, and incident date.
-- [x] Extended `CreateComplaintRequest` and officer `ComplaintDetail` in `docs/api/openapi.yaml` with `advocateLskNumber`, `disputeCategory`, and `incidentDate`.
-- [x] Updated `docs/04-API-CONTRACT.md` and `docs/03-DATABASE-DESIGN.md` to define the fields and validation.
-- [x] Added additive PostgreSQL migration `docs/database/migrations/002_complaint_intake_metadata.sql`; fields are nullable for existing records and older clients.
-- [ ] Backend persistence implementation and migration execution remain pending: repository contains only the Rust Hello World placeholder; FastAPI is specified in `docs/08-BACKEND-IMPLEMENTATION.md` but no FastAPI service is present.
+Implementation:
+- [x] Connected the active Stitch intake page to `createComplaint`.
+- [x] Sends the expected API property names: `advocateFirm`, `advocateLskNumber`, `disputeCategory`, `incidentDate`, `claimedAmount`, and `incidentSummary`, alongside complainant details.
+- [x] Removed the unsupported ID/passport field from the active intake UI rather than collecting personal data the agreed request model cannot accept.
+- [x] Retains actual browser `File` objects and uploads them against the created complaint ID.
+- [x] Fixed the shared API client so multipart uploads do not receive an incorrect JSON Content-Type header.
+- [x] Added client-side file type and 10 MB size checks; upload failures are surfaced after complaint creation.
+- [x] Added frontend tests for payload mapping, file upload, and required-field validation.
 
-## Repair phases
-- [ ] Phase 1 — Restore a single API-backed complaint workflow; retain the existing field model, validation, navigation, evidence upload, and backend payload.
-- [ ] Phase 2 — Integrate the Stitch mobile presentation at mobile widths and provide a deliberate desktop presentation at larger widths.
-- [ ] Phase 3 — Restore sensible desktop layout constraints in public/officer shells without breaking tablet/mobile layouts.
-- [ ] Phase 4 — Audit dashboard, cases, complaints, and case workspace for unintended desktop regressions; preserve existing functionality.\n  - Audit performed: Dashboard and Complaints tables are wrapped in horizontal overflow containers; CaseWorkspace retains a responsive `grid-cols-1 lg:grid-cols-12` split layout and its tabs/actions. No safe functional edits justified from source review alone; preserve these pages pending browser verification.
-- [ ] Phase 5 — Run available lint, tests, and production build; fix regressions and document any verification gaps.
+Verification:
+- [ ] Run frontend tests and lint.
+- [ ] Confirm with the backend developer that the additional complaint properties are implemented in the server request model.
 
-## Current execution status\n- Working branch: `repair/responsive-ui` (created from `frontend`).\n- Phase 1 remains in progress. The user approved the API extension; OpenAPI, API contract, database design, and an additive SQL migration now include `advocateLskNumber`, `disputeCategory`, and `incidentDate`. The actual FastAPI service is absent, so database execution and backend persistence cannot yet be implemented or verified in this repository.\n- No application runtime code has been changed yet. The current commits update the API/database contract, add migration `002`, and maintain this progress log. The Rust crate remains a placeholder.\n- The GitHub connector can edit repository files but this session has no checked-out project runtime, so npm lint/tests/build and viewport/browser verification cannot be run here. Do not mark implementation phases complete without those checks.\n\n## Commit log
-| Phase | Commit | Verification |
-|---|---|---|
-| Progress tracker | `aadacc4` | Tracker created on `frontend` |\n| Contract/audit update | `e0859ad` | Initial OpenAPI contract and form/API mismatches documented |
-| Complaint metadata contract extension | `8ea9ccf`–`e774d3a` | OpenAPI request/response, API contract, and database design updated |
-| Additive schema migration | `e320782` | SQL migration file added; not executed against a database |
+## Phase 2 — Mobile Stitch + desktop presentation
+
+Implementation:
+- [x] Kept the Stitch header, step progress, step sheet, and sticky action bar on mobile.
+- [x] Added a desktop step navigator and desktop action footer.
+- [x] Both breakpoints render the same form state and submission handler.
+- [x] Restored LSK number, dispute category, disputed amount, and incident date in the active form and review summary.
+- [x] Wired step-sheet selection to the shared current-step state.
+- [x] Wired camera, gallery, and file picker controls.
+
+Verification:
+- [ ] Browser-check mobile widths, including 390px.
+- [ ] Browser-check tablet and desktop widths; confirm no duplicate form DOM or horizontal overflow.
+
+## Phase 3 — Layout constraints
+
+Implementation:
+- [x] Hide the public desktop header on mobile intake routes, where the Stitch mobile header is rendered.
+- [x] Restore sensible max-width constraints for public and officer content at desktop sizes.
+- [x] Use two-column field layouts on desktop and single-column fields on mobile.
+
+Verification:
+- [ ] Check public and officer shells at mobile, tablet, and desktop widths.
+
+## Phase 4 — Officer workspace regression audit
+
+- [x] Reviewed Dashboard and Complaints table overflow handling.
+- [x] Reviewed CaseWorkspace responsive split grid and tabs/actions.
+- [ ] Browser-check Dashboard, Complaints, Cases, and CaseWorkspace at desktop and mobile widths; make targeted fixes only if a regression is visible.
+
+## Phase 5 — Final verification
+
+- [ ] `npm test`
+- [ ] `npm run lint`
+- [ ] `npm run build`
+- [ ] Manual browser pass at mobile, tablet, and desktop breakpoints.
+
+## Environment limitation
+
+Changes are being committed through the GitHub repository connector; this session has no checked-out frontend runtime or browser session. Tests and viewport checks have **not** been run here. Do not mark a phase complete until its verification items pass.
+
+## Latest frontend implementation commits
+
+- `05c667e` — API-backed responsive Stitch intake.
+- `a0f7b09` — multipart upload header handling.
+- `eda2b4b` — camera/gallery/file picker wiring.
+- `deb6a2c` — evidence file validation.
+- `1f1d46c` / `0689848` — public/officer desktop layout constraints.
+- `a4f1b95` — responsive intake submission and upload tests.
