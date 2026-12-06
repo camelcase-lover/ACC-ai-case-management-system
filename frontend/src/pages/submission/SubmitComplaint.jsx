@@ -201,9 +201,9 @@ export default function SubmitComplaint() {
     return (
       <form onSubmit={handleSubmit} className="flex flex-col gap-2xl" noValidate>
       {error && (
-        <div role="alert" className="bg-surface text-on-surface rounded-sm p-lg flex flex-col gap-sm">
-          <span className="font-label text-label-lg text-on-surface">Error</span>
-          <span className="font-body text-body-md text-on-surface">{error}</span>
+        <div role="alert" className="bg-surface border border-error text-error rounded-sm p-lg flex flex-col gap-sm">
+          <span className="font-label text-label-lg text-error">Error</span>
+          <span className="font-body text-body-md text-error">{error}</span>
         </div>
       )}
       <div className="flex flex-col gap-sm">
