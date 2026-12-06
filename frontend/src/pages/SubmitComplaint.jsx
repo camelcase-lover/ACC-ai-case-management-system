@@ -254,7 +254,7 @@ export default function SubmitComplaint() {
       <div className="md:hidden">
         <MobileHeader onMenuOpen={() => setDrawerOpen(true)} />
         <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} strings={i18n} />
-        <StepProgress currentStep={currentStep} strings={i18n} onOpenSheet={() => setSheetOpen(true)} />
+        <StepProgress currentStep={currentStep} strings={i18n} onOpenSheet={() => setSheetOpen(true)} isOpen={sheetOpen} />
       </div>
 
       <div className="hidden md:block w-full max-w-5xl mx-auto px-xl pt-xl">
