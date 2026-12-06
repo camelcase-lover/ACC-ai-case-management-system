@@ -15,7 +15,7 @@ export default function StickyActionBar({
         type="button"
         disabled={primaryDisabled}
         onClick={onPrimary}
-        className={`w-full min-h-[52px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer ${
+        className={`w-fit self-end min-h-[52px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer ${
           primaryDisabled ? 'opacity-50 cursor-not-allowed' : ''
         }`}
       >
