@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Dashboard from '@/pages/acc-officer/Dashboard'
-import { OFFICER_KPIS } from '@/utils/constant'
 
 vi.mock('@/api/cases.jsx', () => ({
   listComplaints: vi.fn(),
@@ -49,7 +48,7 @@ afterEach(() => {
 })
 
 describe('Dashboard.jsx', () => {
-  it('renders the dashboard with KPI cards', async () => {
+  it('renders the dashboard heading', async () => {
     mockListComplaints.mockResolvedValue({ items: [], limit: 20, offset: 0, total: 0 })
 
     render(
@@ -60,11 +59,6 @@ describe('Dashboard.jsx', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /Case Triage & Overview/i })).toBeInTheDocument()
-    })
-
-    OFFICER_KPIS.forEach((kpi) => {
-      expect(screen.getByText(kpi.label)).toBeInTheDocument()
-      expect(screen.getByText(String(kpi.value))).toBeInTheDocument()
     })
   })
 

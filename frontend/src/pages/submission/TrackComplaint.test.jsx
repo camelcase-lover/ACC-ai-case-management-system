@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import TrackComplaint from '@/pages/submission/TrackComplaint'
 import { CASE_STATUSES } from '@/utils/constant'
 import { ApiError } from '@/api/client.jsx'
+import { LanguageProvider } from '@/context/LanguageContext'
 
 vi.mock('@/api/complaints.jsx', () => ({
   trackComplaint: vi.fn(),
@@ -36,6 +37,13 @@ const mockTrackingResponse = {
   },
 }
 
+const renderWithLanguage = (ui, initialEntries) =>
+  render(
+    <MemoryRouter initialEntries={initialEntries}>
+      <LanguageProvider>{ui}</LanguageProvider>
+    </MemoryRouter>
+  )
+
 beforeEach(() => {
   mockTrackComplaint.mockReset()
   mockUploadDocument.mockReset()
@@ -47,11 +55,7 @@ afterEach(() => {
 
 describe('TrackComplaint.jsx', () => {
   it('renders the tracking lookup form', () => {
-    render(
-      <MemoryRouter>
-        <TrackComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<TrackComplaint />)
 
     expect(screen.getByRole('heading', { name: /Track Your Complaint/i })).toBeInTheDocument()
     expect(screen.getByLabelText(/Case Reference Number/i)).toBeInTheDocument()
@@ -62,11 +66,7 @@ describe('TrackComplaint.jsx', () => {
     const err = new ApiError(404, 'NOT_FOUND', 'Case not found')
     mockTrackComplaint.mockRejectedValue(err)
 
-    render(
-      <MemoryRouter>
-        <TrackComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<TrackComplaint />)
 
     const input = screen.getByLabelText(/Case Reference Number/i)
     const form = input.closest('form')
@@ -83,11 +83,7 @@ describe('TrackComplaint.jsx', () => {
   it('displays case summary when a valid reference is entered via URL param', async () => {
     mockTrackComplaint.mockResolvedValue(mockTrackingResponse)
 
-    render(
-      <MemoryRouter initialEntries={['/track?id=ACC-2026-0419']}>
-        <TrackComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<TrackComplaint />, ['/track?id=ACC-2026-0419'])
 
     await waitFor(() => {
       expect(screen.getByText(/ACC-2026-0419/)).toBeInTheDocument()
@@ -98,11 +94,7 @@ describe('TrackComplaint.jsx', () => {
   it('shows the case progress timeline with all stages', async () => {
     mockTrackComplaint.mockResolvedValue(mockTrackingResponse)
 
-    render(
-      <MemoryRouter initialEntries={['/track?id=ACC-2026-0419']}>
-        <TrackComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<TrackComplaint />, ['/track?id=ACC-2026-0419'])
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /Case Progress/i })).toBeInTheDocument()
@@ -115,11 +107,7 @@ describe('TrackComplaint.jsx', () => {
   it('displays the correct current stage as active', async () => {
     mockTrackComplaint.mockResolvedValue(mockTrackingResponse)
 
-    render(
-      <MemoryRouter initialEntries={['/track?id=ACC-2026-0419']}>
-        <TrackComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<TrackComplaint />, ['/track?id=ACC-2026-0419'])
 
     await waitFor(() => {
       expect(screen.getByText(/Under Investigation/i)).toBeInTheDocument()
@@ -130,11 +118,7 @@ describe('TrackComplaint.jsx', () => {
   it('shows an action-requested section with document upload', async () => {
     mockTrackComplaint.mockResolvedValue(mockTrackingResponse)
 
-    render(
-      <MemoryRouter initialEntries={['/track?id=ACC-2026-0419']}>
-        <TrackComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<TrackComplaint />, ['/track?id=ACC-2026-0419'])
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: /Upload Document/i })).toBeInTheDocument()

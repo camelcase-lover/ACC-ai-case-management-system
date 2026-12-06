@@ -6,15 +6,15 @@ export default function DocumentList({ documents = [], onStatusChange }) {
   return (
     <div className="flex flex-col gap-md">
       {documents.map((doc) => (
-        <div key={doc.id} className="flex flex-wrap items-center justify-between gap-md pb-md border-b border-divider">
+        <div key={doc.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md pb-md border-b border-divider">
           <div className="flex flex-col gap-xs">
-            <span className="font-mono text-mono-md text-on-surface">{doc.originalFilename}</span>
+            <span className="font-mono text-mono-md text-on-surface break-all">{doc.originalFilename}</span>
             <span className="font-mono text-mono-sm tabular-nums text-on-surface">
               {Math.round(doc.sizeBytes / 1024)} KB
             </span>
           </div>
           <span
-            className={`inline-block font-mono text-mono-sm px-sm py-xs rounded-sm ${
+            className={`inline-block font-mono text-mono-sm px-sm py-xs rounded-sm self-start ${
               doc.processingStatus === 'completed'
                 ? 'bg-primary text-on-primary'
                 : doc.processingStatus === 'failed'

@@ -48,7 +48,7 @@ export default function InvestigationNotes({ initialNotes = [], onAdd }) {
         />
         <button
           type="submit"
-          className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+          className="shrink-0 self-end bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
         >
           Add Note
         </button>
