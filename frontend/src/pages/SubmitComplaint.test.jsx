@@ -31,13 +31,13 @@ function clickButton(name, index = 0) {
 async function completeRequiredSteps({ attachEvidence = false } = {}) {
   fireEvent.change(screen.getByLabelText(/Full name/i), { target: { value: 'Jane Wanjiku' } })
   fireEvent.change(screen.getByLabelText(/Phone number/i), { target: { value: '+254712345678' } })
-  fireEvent.change(screen.getByLabelText(/^County$/i), { target: { value: 'Nairobi' } })
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'Nairobi' } })
   clickButton('Continue')
 
   fireEvent.change(screen.getByLabelText(/Advocate name/i), { target: { value: 'John Kamau' } })
   fireEvent.change(screen.getByLabelText(/Law firm/i), { target: { value: 'Kamau & Associates' } })
   fireEvent.change(screen.getByLabelText(/Advocate LSK practising number/i), { target: { value: 'P.001/01234' } })
-  fireEvent.change(screen.getByLabelText(/Dispute category/i), { target: { value: 'withholding_client_funds' } })
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'withholding_client_funds' } })
   fireEvent.change(screen.getByLabelText(/Disputed amount/i), { target: { value: '1450000.00' } })
   fireEvent.change(screen.getByLabelText(/Date of incident/i), { target: { value: '2026-07-14' } })
   fireEvent.change(screen.getByLabelText(/What happened/i), {
