@@ -266,10 +266,7 @@ export default function SubmitComplaint() {
             {submissionError}
           </div>
         )}
-        <div className="md:hidden">
-          {stepComponent()}
-        </div>
-        <div className="hidden md:block px-xl py-lg">
+        <div className="px-md py-md md:px-xl md:py-lg">
           {stepComponent()}
         </div>
       </div>
@@ -285,8 +282,7 @@ export default function SubmitComplaint() {
           onBack={handleBack}
           showBack={currentStep > 1}
           saved={saved}
-          disabled={submitting}
-          loading={submitting}
+          primaryDisabled={submitting}
         />
       </div>
 
