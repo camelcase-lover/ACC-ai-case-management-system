@@ -37,7 +37,7 @@ export default function FormField({
               {children}
             </select>
             {hint && <span id={`${id}-hint`} className="font-body text-body-sm text-muted">{hint}</span>}
-            {error && <span id={`${id}-error`} role="alert" className="font-body text-body-sm text-error">{error}</span>}
+            {error && <span id={`${id}-error`} role="alert" className="font-body text-body-sm text-error" style={{ color: "#B91C1C" }}>{error}</span>}
           </>
         ) : (
           children
@@ -84,8 +84,8 @@ export default function FormField({
             </span>
           )}
           {error && (
-            <span id={`${id}-error`} role="alert" className="inline-flex items-center gap-xs font-body text-body-sm text-error">
-              <X aria-hidden="true" size={16} strokeWidth={2} className="shrink-0" />
+            <span id={`${id}-error`} role="alert" className="inline-flex items-center gap-xs font-body text-body-sm text-error" style={{ color: "#B91C1C" }}>
+              <X aria-hidden="true" size={16} strokeWidth={2} className="shrink-0" style={{ color: "#B91C1C" }} />
               <span>{error}</span>
             </span>
           )}
