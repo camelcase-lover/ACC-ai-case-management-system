@@ -20,7 +20,7 @@ export default function StepComplainant({ formData, errors, onChange, strings })
           {strings.subtitle}
         </p>
       </div>
-      <form className="flex flex-col gap-md" noValidate>
+      <form className="grid grid-cols-1 md:grid-cols-2 gap-md" noValidate>
         <FormField
           id="fullName"
           label={strings.fullName}
