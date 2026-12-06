@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import i18nStrings from '@/i18n/strings'
 import MobileHeader from '@/components/layout/MobileHeader'
