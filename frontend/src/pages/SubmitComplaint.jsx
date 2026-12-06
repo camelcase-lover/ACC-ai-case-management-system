@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useLanguage } from '@/context/LanguageContext'
 import i18nStrings from '@/i18n/strings'
 import MobileHeader from '@/components/layout/MobileHeader'
 import NavDrawer from '@/components/layout/NavDrawer'
@@ -33,7 +34,8 @@ function generateReference() {
 
 export default function SubmitComplaint() {
   const navigate = useNavigate()
-  const [i18n] = useState(i18nStrings.en)
+  const { lang } = useLanguage()
+  const i18n = i18nStrings[lang]
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState({ ...INITIAL_FORM_DATA })
   const [errors, setErrors] = useState({})
@@ -208,7 +210,7 @@ export default function SubmitComplaint() {
     <div className="bg-background min-h-screen flex flex-col">
       <MobileHeader onMenuOpen={() => setDrawerOpen(true)} />
       <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} strings={i18n} />
-      <StepProgress currentStep={currentStep} onOpenSheet={() => setSheetOpen(true)} />
+      <StepProgress currentStep={currentStep} strings={i18n} onOpenSheet={() => setSheetOpen(true)} />
       {stepComponent()}
       <StepSheet open={sheetOpen} onClose={() => setSheetOpen(false)} currentStep={currentStep} strings={i18n} />
       <StickyActionBar
