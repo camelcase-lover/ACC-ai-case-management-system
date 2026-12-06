@@ -48,7 +48,7 @@ export default function NavDrawer({ open, onClose, strings }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-right-title"
-        className="w-[312px] max-w-[85vw] min-h-[884px] bg-surface text-on-surface border-l border-border flex flex-col justify-between"
+        className="fixed inset-y-0 right-0 z-50 w-[312px] max-w-[85vw] h-full max-h-screen overflow-y-auto bg-surface text-on-surface border-l border-border flex flex-col justify-between"
         tabIndex={-1}
       >
         <div>
@@ -70,6 +70,7 @@ export default function NavDrawer({ open, onClose, strings }) {
                 <Link
                   key={item.to}
                   to={item.to}
+                  onClick={onClose}
                   className={`min-h-[56px] px-md flex items-center justify-between border-l-4 font-label text-label-lg transition-colors duration-state-change ease-state-change ${
                     isActive
                       ? 'border-primary bg-background text-on-background'
