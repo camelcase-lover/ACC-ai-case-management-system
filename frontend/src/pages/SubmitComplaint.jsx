@@ -133,7 +133,7 @@ export default function SubmitComplaint() {
             formData={formData}
             errors={errors}
             onChange={onChange}
-            strings={strings}
+            strings={i18n}
           />
         )
       case 2:
@@ -142,7 +142,7 @@ export default function SubmitComplaint() {
             formData={formData}
             errors={errors}
             onChange={onChange}
-            strings={strings}
+            strings={i18n}
           />
         )
       case 3:
@@ -151,7 +151,7 @@ export default function SubmitComplaint() {
             files={files}
             onRemove={handleFileRemove}
             onAdd={handleFileAdd}
-            strings={strings}
+            strings={i18n}
           />
         )
       case 4:
@@ -165,7 +165,7 @@ export default function SubmitComplaint() {
             }}
             onToggleDeclaration={handleToggleDeclaration}
             declarationChecked={!!formData.declaration}
-            strings={strings}
+            strings={i18n}
           />
         )
       default:
@@ -184,12 +184,12 @@ export default function SubmitComplaint() {
     return (
       <div className="bg-background min-h-screen flex flex-col">
         <MobileHeader onMenuOpen={() => setDrawerOpen(true)} />
-        <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} strings={strings} />
+        <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} strings={i18n} />
         <SubmitSuccess
           reference={reference}
           onCopy={handleCopy}
           copied={copyState === 'copied'}
-          strings={strings}
+          strings={i18n}
         />
         <StickyActionBar
           primaryLabel={i18n.trackCaseBtn}
@@ -207,10 +207,10 @@ export default function SubmitComplaint() {
   return (
     <div className="bg-background min-h-screen flex flex-col">
       <MobileHeader onMenuOpen={() => setDrawerOpen(true)} />
-      <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} strings={strings} />
+      <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} strings={i18n} />
       <StepProgress currentStep={currentStep} onOpenSheet={() => setSheetOpen(true)} />
       {stepComponent()}
-      <StepSheet open={sheetOpen} onClose={() => setSheetOpen(false)} currentStep={currentStep} strings={strings} />
+      <StepSheet open={sheetOpen} onClose={() => setSheetOpen(false)} currentStep={currentStep} strings={i18n} />
       <StickyActionBar
         primaryLabel={primaryLabel}
         onPrimary={handleContinue}
