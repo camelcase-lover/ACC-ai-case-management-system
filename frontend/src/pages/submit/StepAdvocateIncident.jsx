@@ -29,6 +29,36 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
           onChange={(e) => onChange('lawFirm', e.target.value)}
         />
         <FormField
+          id="lskNumber"
+          label={strings.lskNumber}
+          placeholder="e.g. P.105/12345"
+          value={formData.lskNumber || ''}
+          onChange={(e) => onChange('lskNumber', e.target.value)}
+        />
+        <FormField
+          id="disputeCategory"
+          label={strings.disputeCategory}
+          type="select"
+          value={formData.disputeCategory || ''}
+          onChange={(e) => onChange('disputeCategory', e.target.value)}
+        >
+          <option value="">{strings.selectDisputeCategory}</option>
+          <option value="withholding_client_funds">{strings.categoryWithholdingFunds}</option>
+          <option value="professional_misconduct">{strings.categoryProfessionalMisconduct}</option>
+          <option value="negligence">{strings.categoryNegligence}</option>
+          <option value="overcharging_fees">{strings.categoryOverchargingFees}</option>
+          <option value="conflict_of_interest">{strings.categoryConflictOfInterest}</option>
+          <option value="other">{strings.categoryOther}</option>
+        </FormField>
+        <FormField
+          id="claimedAmount"
+          label={strings.claimedAmount}
+          placeholder="e.g. 1450000.00"
+          inputMode="decimal"
+          value={formData.claimedAmount || ''}
+          onChange={(e) => onChange('claimedAmount', e.target.value)}
+        />
+        <FormField
           id="incidentDate"
           label={strings.incidentDate}
           type="date"
