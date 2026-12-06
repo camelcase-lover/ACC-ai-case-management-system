@@ -158,6 +158,7 @@ export default function SubmitComplaint() {
         { id: `doc-${Date.now()}`, name: file.name, size: `${Math.round(file.size / 1024)} KB`, file },
       ])
     })
+    setMissingCount(0)
     e.target.value = ''
   }
 
@@ -403,7 +404,6 @@ export default function SubmitComplaint() {
             >
               {t.attach}
             </button>
-            <input ref={missingFileInputRef} id="missing-file-input" type="file" className="sr-only" onChange={() => setMissingCount(0)} />
           </div>
         </section>
       )}
