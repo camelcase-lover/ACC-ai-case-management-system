@@ -15,7 +15,7 @@ export default function FileUploader({ files, onRemove, onAdd }) {
           Allowed: PDF, JPG, or PNG. Max 10 MB per file.
         </p>
       </div>
-      <label className="min-h-[52px] w-full bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus-within:outline-none focus-within:ring-2 focus-within:ring-primary">
+      <label className="min-h-[52px] w-fit self-start bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center cursor-pointer hover:opacity-90 focus-within:outline-none focus-within:ring-2 focus-within:ring-primary">
         Attach files
         <input
           aria-label="Files"
