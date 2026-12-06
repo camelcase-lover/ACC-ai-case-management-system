@@ -96,7 +96,18 @@ describe('api/client.jsx - shared fetch client', () => {
 
       await request('http://localhost:8000/api/v1/test', { method: 'POST', body: JSON.stringify({}) })
       const headers = fetch.mock.calls[0][1].headers
-      expect(headers['Content-Type']).toBe('application/json')
+      expect(headers.get('Content-Type')).toBe('application/json')
+    })
+
+    it('lets the browser set the multipart boundary for FormData uploads', async () => {
+      fetch.mockResolvedValueOnce(new Response(JSON.stringify({ id: 'doc-1' }), { status: 201 }))
+      const form = new FormData()
+      form.append('file', new Blob(['evidence'], { type: 'application/pdf' }), 'evidence.pdf')
+
+      await request('http://localhost:8000/api/v1/upload', { method: 'POST', body: form })
+
+      const headers = fetch.mock.calls[0][1].headers
+      expect(headers.get('Content-Type')).toBeNull()
     })
   })
 
