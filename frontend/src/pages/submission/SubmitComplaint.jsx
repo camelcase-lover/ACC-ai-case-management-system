@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useLanguage } from '@/context/LanguageContext'
 import { createComplaint } from '@/api/complaints.jsx'
 import { uploadDocument } from '@/api/documents.jsx'
 import { ApiError } from '@/api/client.jsx'
@@ -81,6 +82,7 @@ const LABELS = {
 }
 
 export default function SubmitComplaint() {
+  const { lang } = useLanguage()
   const navigate = useNavigate()
   const missingFileInputRef = useRef(null)
   const [loading, setLoading] = useState(false)
@@ -106,7 +108,7 @@ export default function SubmitComplaint() {
     chronological_account: '',
   })
 
-  const t = LABELS.EN
+  const t = LABELS[lang]
 
   const handleChange = (name) => (e) => {
     setFormData((prev) => ({ ...prev, [name]: e.target.value }))

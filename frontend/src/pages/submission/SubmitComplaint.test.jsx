@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import SubmitComplaint from '@/pages/submission/SubmitComplaint'
+import { LanguageProvider } from '@/context/LanguageContext'
 
 vi.mock('@/api/complaints.jsx', () => ({
   createComplaint: vi.fn(() => Promise.resolve({ id: 'c-1', reference: 'ACC-2026-0419', status: 'submitted', createdAt: '2026-01-01T00:00:00Z' })),
@@ -11,6 +12,13 @@ vi.mock('@/api/complaints.jsx', () => ({
 vi.mock('@/api/documents.jsx', () => ({
   uploadDocument: vi.fn(() => Promise.resolve({ id: 'd-1', complaintId: 'c-1', originalFilename: 'file.pdf', mimeType: 'application/pdf', sizeBytes: 1000, processingStatus: 'pending', createdAt: '2026-01-01T00:00:00Z' })),
 }))
+
+const renderWithLanguage = (ui) =>
+  render(
+    <MemoryRouter>
+      <LanguageProvider>{ui}</LanguageProvider>
+    </MemoryRouter>
+  )
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -22,11 +30,7 @@ afterEach(() => {
 
 describe('SubmitComplaint.jsx', () => {
   it('renders the complaint intake form with all required fields', () => {
-    render(
-      <MemoryRouter>
-        <SubmitComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<SubmitComplaint />)
 
     expect(screen.getByRole('heading', { name: /Lodge a Complaint Against an Advocate/i })).toBeInTheDocument()
 
@@ -40,11 +44,7 @@ describe('SubmitComplaint.jsx', () => {
   })
 
   it('renders advocate fields when Advocate & Incident tab is clicked', () => {
-    render(
-      <MemoryRouter>
-        <SubmitComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<SubmitComplaint />)
 
     fireEvent.click(screen.getByRole('tab', { name: /02\. Advocate & Incident/i }))
     expect(screen.getByLabelText(/Advocate Full Name/i)).toBeInTheDocument()
@@ -57,11 +57,7 @@ describe('SubmitComplaint.jsx', () => {
   })
 
   it('starts with empty form fields', () => {
-    render(
-      <MemoryRouter>
-        <SubmitComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<SubmitComplaint />)
 
     expect(screen.getByLabelText(/Full Name/i)).toHaveValue('')
     expect(screen.getByLabelText(/Phone Number/i)).toHaveValue('')
@@ -70,31 +66,20 @@ describe('SubmitComplaint.jsx', () => {
   })
 
   it('switches between complaint, evidence, and review tabs', () => {
-    render(
-      <MemoryRouter>
-        <SubmitComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<SubmitComplaint />)
 
-    // Start on complainant step - complainant fields visible
     expect(screen.getByLabelText(/Full Name/i)).toBeInTheDocument()
 
-    // Click Evidence tab
     fireEvent.click(screen.getByRole('tab', { name: /03\. Evidence/i }))
     expect(screen.getByRole('alert')).toBeInTheDocument()
     expect(screen.getByText(/AI Completeness Check:/)).toBeInTheDocument()
 
-    // Click Review tab
     fireEvent.click(screen.getByRole('tab', { name: /04\. Review/i }))
     expect(screen.getByRole('button', { name: /Save Draft/i })).toBeInTheDocument()
   })
 
   it('shows an AI completeness check alert on Evidence tab', () => {
-    render(
-      <MemoryRouter>
-        <SubmitComplaint />
-      </MemoryRouter>
-    )
+    renderWithLanguage(<SubmitComplaint />)
 
     fireEvent.click(screen.getByRole('tab', { name: /03\. Evidence/i }))
 

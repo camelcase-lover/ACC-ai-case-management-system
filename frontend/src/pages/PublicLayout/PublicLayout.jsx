@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LanguageProvider, useLanguage } from '@/context/LanguageContext'
 
 export const PUBLIC_NAV = [
   { to: '/submit', label: 'Submit Complaint' },
@@ -8,13 +8,12 @@ export const PUBLIC_NAV = [
 ]
 
 export default function PublicLayout() {
-  const [lang, setLang] = useState('EN')
   const location = useLocation()
 
   const isActive = (to) => location.pathname === to
 
   return (
-    <>
+    <LanguageProvider>
       <header className="w-full bg-background border-b border-divider">
         <div className="w-full max-w-7xl mx-auto px-xl py-md flex flex-col md:flex-row md:items-center md:justify-between gap-md">
           <div className="flex flex-col gap-xs">
@@ -43,7 +42,7 @@ export default function PublicLayout() {
           </nav>
 
           <div className="flex items-center gap-lg">
-            <LanguageSwitcher lang={lang} onChange={setLang} />
+            <LanguageSwitcher />
             <Link
               to="/officer/dashboard"
               className="bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
@@ -57,11 +56,12 @@ export default function PublicLayout() {
       <main className="w-full mx-auto px-lg py-2xl flex-1" style={{ maxWidth: 820 }}>
         <Outlet />
       </main>
-    </>
+    </LanguageProvider>
   )
 }
 
-function LanguageSwitcher({ lang, onChange }) {
+function LanguageSwitcher() {
+  const { lang, setLang } = useLanguage()
   return (
     <div
       className="flex items-center gap-xs font-body text-body-md text-on-background"
@@ -70,7 +70,7 @@ function LanguageSwitcher({ lang, onChange }) {
     >
       <button
         type="button"
-        onClick={() => onChange('EN')}
+        onClick={() => setLang('EN')}
         className={
           lang === 'EN'
             ? 'font-label text-label-md underline underline-offset-4 text-on-background cursor-pointer'
@@ -82,7 +82,7 @@ function LanguageSwitcher({ lang, onChange }) {
       <span aria-hidden="true">/</span>
       <button
         type="button"
-        onClick={() => onChange('SW')}
+        onClick={() => setLang('SW')}
         className={
           lang === 'SW'
             ? 'font-label text-label-md underline underline-offset-4 text-on-background cursor-pointer'

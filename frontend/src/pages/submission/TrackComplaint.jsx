@@ -4,11 +4,12 @@ import { CASE_STATUSES } from '@/utils/constant'
 import { trackComplaint } from '@/api/complaints.jsx'
 import { uploadDocument } from '@/api/documents.jsx'
 import { ApiError } from '@/api/client.jsx'
+import { useLanguage } from '@/context/LanguageContext'
 
 export default function TrackComplaint() {
+  const { lang } = useLanguage()
   const [searchParams] = useSearchParams()
   const [query, setQuery] = useState(searchParams.get('id') || '')
-  const [lang, setLang] = useState('EN')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [caseData, setCaseData] = useState(null)
