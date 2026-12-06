@@ -3,8 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { createComplaint } from '@/api/complaints.jsx'
 import { uploadDocument } from '@/api/documents.jsx'
 import { ApiError } from '@/api/client.jsx'
-import { MISCONDUCT_CATEGORIES } from '@/utils/constant'
-
 const LABELS = {
   EN: {
     title: 'Lodge a Complaint Against an Advocate',
@@ -13,9 +11,14 @@ const LABELS = {
     step2: '02. Advocate & Incident',
     step3: '03. Evidence',
     step4: '04. Review',
-    section1: '1. Advocate & Matter Details',
-    section2: '2. Statement of Facts',
-    section3: '3. Evidence Upload & AI Completeness Check',
+    section1: '1. Complainant Details',
+    section2: '2. Advocate & Matter Details',
+    section3: '3. Statement of Facts',
+    section4: '4. Evidence Upload & AI Completeness Check',
+    complainant_name: 'Full Name',
+    complainant_phone: 'Phone Number',
+    complainant_email: 'Email Address',
+    complainant_county: 'County',
     advocate_name: 'Advocate Full Name',
     law_firm: 'Law Firm Name',
     lsk_number: 'LSK Practicing Number',
@@ -35,6 +38,8 @@ const LABELS = {
     success: 'Complaint Submitted',
     reference: 'Reference Number',
     track: 'Track Complaint',
+    next: 'Next →',
+    back: '← Back',
   },
   SW: {
     title: 'Wakala Tumu dhidi ya Wakili',
@@ -43,9 +48,14 @@ const LABELS = {
     step2: '02. Wakili na Kisa',
     step3: '03. Sababu',
     step4: '04. Angalia',
-    section1: '1. Maelezo ya Wakili na Kesi',
-    section2: '2. Takwimu za Kisa',
-    section3: '3. Ujenzi wa Sababu na Uangalizi wa AI',
+    section1: '1. Maelezo ya Mwakilishi',
+    section2: '2. Maelezo ya Wakili na Kesi',
+    section3: '3. Ripoti ya Kikronolojia',
+    section4: '4. Ujenzi wa Sababu na Uangalizi wa AI',
+    complainant_name: 'Jina Kamili',
+    complainant_phone: 'Nambari ya Simu',
+    complainant_email: 'Barua Pepe',
+    complainant_county: 'Kaunti',
     advocate_name: 'Jina Kamili la Wakili',
     law_firm: 'Jina la Kampuni ya Sheria',
     lsk_number: 'Nambari ya Lesheni ya LSK',
@@ -65,36 +75,38 @@ const LABELS = {
     success: 'Tume Wasilishwa',
     reference: 'Nambari ya Tumu',
     track: 'Fuatia Kesi',
+    next: 'Inayofuata →',
+    back: '← Rudi',
   },
 }
 
 export default function SubmitComplaint() {
   const navigate = useNavigate()
   const missingFileInputRef = useRef(null)
-  const [lang, setLang] = useState('EN')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(false)
   const [reference, setReference] = useState(null)
-  const [evidenceFiles, setEvidenceFiles] = useState([
-    { id: 'doc-1', name: 'Sale_Agreement_KJD_44812.pdf', size: '1.8 MB', file: null },
-    { id: 'doc-2', name: 'KCB_RTGS_Confirmation_Slip.jpg', size: '640 KB', file: null },
-  ])
-  const [missingCount, setMissingCount] = useState(1)
+  const [evidenceFiles, setEvidenceFiles] = useState([])
+  const [missingCount, setMissingCount] = useState(0)
   const [draftSaved, setDraftSaved] = useState(false)
+  const [step, setStep] = useState('complainant')
 
   const [formData, setFormData] = useState({
-    advocate_name: 'Adv. Kelvin Ochieng Otieno',
-    law_firm: 'Otieno & Associates Advocates',
-    lsk_number: 'P.105/14892/18',
-    dispute_category: MISCONDUCT_CATEGORIES[0],
-    disputed_amount: '1,450,000',
-    incident_date: '2026-07-14',
-    chronological_account:
-      'On 14 July 2026, completion proceeds of KES 1,450,000 for the sale of Land Parcel KJD/Kitengela/44812 were remitted via KCB RTGS to Otieno & Associates Advocates as stakeholder. Despite formal written demand on 03 August 2026 and lapse of the 14-day undertaking period, the advocate has withheld disbursement and failed to furnish a completion statement.',
+    complainant_name: '',
+    complainant_phone: '',
+    complainant_email: '',
+    complainant_county: '',
+    advocate_name: '',
+    law_firm: '',
+    lsk_number: '',
+    dispute_category: '',
+    disputed_amount: '',
+    incident_date: '',
+    chronological_account: '',
   })
 
-  const t = LABELS[lang]
+  const t = LABELS.EN
 
   const handleChange = (name) => (e) => {
     setFormData((prev) => ({ ...prev, [name]: e.target.value }))
@@ -106,6 +118,10 @@ export default function SubmitComplaint() {
     setError(null)
     try {
       const payload = {
+        complainantName: formData.complainant_name,
+        complainantPhone: formData.complainant_phone,
+        complainantEmail: formData.complainant_email,
+        complainantCounty: formData.complainant_county,
         advocateName: formData.advocate_name,
         firmName: formData.law_firm,
         lskNumber: formData.lsk_number,
@@ -141,10 +157,6 @@ export default function SubmitComplaint() {
       ])
     })
     e.target.value = ''
-  }
-
-  const handleLanguage = (next) => {
-    setLang(next)
   }
 
   if (success) {
@@ -196,146 +208,247 @@ export default function SubmitComplaint() {
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance">
             {t.title}
           </h1>
-          <div className="flex items-center gap-sm ml-auto">
-            <button
-              type="button"
-              onClick={() => handleLanguage('EN')}
-              className={`font-mono text-mono-sm rounded-sm px-sm py-xs transition-colors ${
-                lang === 'EN' ? 'bg-primary text-on-primary' : 'bg-surface text-on-surface border border-border'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLanguage('SW')}
-              className={`font-mono text-mono-sm rounded-sm px-sm py-xs transition-colors ${
-                lang === 'SW' ? 'bg-primary text-on-primary' : 'bg-surface text-on-surface border border-border'
-              }`}
-            >
-              SW
-            </button>
-          </div>
         </div>
         <p className="font-body text-body-lg text-on-background text-pretty">{t.subtitle}</p>
       </div>
 
       <nav aria-label="Complaint submission steps" className="flex flex-wrap items-center gap-x-xl gap-y-sm pb-sm border-b border-divider">
-        <span className="font-body text-body-md text-on-background">{t.step1}</span>
-        <span aria-current="step" className="font-label text-label-lg text-primary border-b-2 border-primary pb-xs">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={step === 'complainant'}
+          onClick={() => setStep('complainant')}
+          className={`font-body text-body-md border-b-2 pb-xs cursor-pointer transition-colors duration-state-change ease-state-change ${
+            step === 'complainant' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
+          }`}
+        >
+          {t.step1}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={step === 'advocate'}
+          onClick={() => setStep('advocate')}
+          className={`font-body text-body-md border-b-2 pb-xs cursor-pointer transition-colors duration-state-change ease-state-change ${
+            step === 'advocate' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
+          }`}
+        >
           {t.step2}
-        </span>
-        <span className="font-body text-body-md text-on-background">{t.step3}</span>
-        <span className="font-body text-body-md text-on-background">{t.step4}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={step === 'evidence'}
+          onClick={() => setStep('evidence')}
+          className={`font-body text-body-md border-b-2 pb-xs cursor-pointer transition-colors duration-state-change ease-state-change ${
+            step === 'evidence' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
+          }`}
+        >
+          {t.step3}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={step === 'review'}
+          onClick={() => setStep('review')}
+          className={`font-body text-body-md border-b-2 pb-xs cursor-pointer transition-colors duration-state-change ease-state-change ${
+            step === 'review' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
+          }`}
+        >
+          {t.step4}
+        </button>
       </nav>
 
-      <section className="flex flex-col gap-lg">
-        <h2 className="font-headline text-headline-md text-on-background">{t.section1}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-lg gap-y-lg">
-          {[
-            { name: 'advocate_name', label: t.advocate_name, mono: false },
-            { name: 'law_firm', label: t.law_firm, mono: false },
-            { name: 'lsk_number', label: t.lsk_number, mono: true },
-            { name: 'dispute_category', label: t.dispute_category, mono: false },
-            { name: 'disputed_amount', label: t.disputed_amount, mono: true },
-            { name: 'incident_date', label: t.incident_date, mono: true },
-          ].map((field) => (
-            <label key={field.name} className="flex flex-col gap-xs w-full">
-              <span className="font-label text-label-md text-on-background">{field.label}</span>
-              <input
-                type="text"
-                name={field.name}
-                value={formData[field.name]}
-                onChange={handleChange(field.name)}
-                className={`w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm ${
-                  field.mono ? 'font-mono text-mono-md tabular-nums' : 'font-body text-body-md'
-                } focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary`}
+      {step === 'complainant' && (
+        <section className="flex flex-col gap-lg">
+          <h2 className="font-headline text-headline-md text-on-background">{t.section1}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-lg gap-y-lg">
+            {[
+              { name: 'complainant_name', label: t.complainant_name, mono: false },
+              { name: 'complainant_phone', label: t.complainant_phone, mono: false },
+              { name: 'complainant_email', label: t.complainant_email, mono: false },
+              { name: 'complainant_county', label: t.complainant_county, mono: false },
+            ].map((field) => (
+              <label key={field.name} className="flex flex-col gap-xs w-full">
+                <span className="font-label text-label-md text-on-background">{field.label}</span>
+                <input
+                  type="text"
+                  name={field.name}
+                  value={formData[field.name]}
+                  onChange={handleChange(field.name)}
+                  className={`w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary`}
+                />
+              </label>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {step === 'complainant' && (
+        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
+          <button
+            type="button"
+            onClick={() => setStep('advocate')}
+            className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+          >
+            {t.next}
+          </button>
+        </div>
+      )}
+
+      {step === 'advocate' && (
+        <>
+          <section className="flex flex-col gap-lg pt-2xl border-t border-divider">
+            <h2 className="font-headline text-headline-md text-on-background">{t.section2}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-lg gap-y-lg">
+              {[
+                { name: 'advocate_name', label: t.advocate_name, mono: false },
+                { name: 'law_firm', label: t.law_firm, mono: false },
+                { name: 'lsk_number', label: t.lsk_number, mono: true },
+                { name: 'dispute_category', label: t.dispute_category, mono: false },
+                { name: 'disputed_amount', label: t.disputed_amount, mono: true },
+                { name: 'incident_date', label: t.incident_date, mono: true },
+              ].map((field) => (
+                <label key={field.name} className="flex flex-col gap-xs w-full">
+                  <span className="font-label text-label-md text-on-background">{field.label}</span>
+                  <input
+                    type="text"
+                    name={field.name}
+                    value={formData[field.name]}
+                    onChange={handleChange(field.name)}
+                    className={`w-full bg-surface text-on-surface border border-border rounded-sm px-md py-sm ${
+                      field.mono ? 'font-mono text-mono-md tabular-nums' : 'font-body text-body-md'
+                    } focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary`}
+                  />
+                </label>
+              ))}
+            </div>
+          </section>
+
+          <section className="flex flex-col gap-lg pt-2xl border-t border-divider">
+            <h2 className="font-headline text-headline-md text-on-background">{t.section3}</h2>
+            <label className="flex flex-col gap-xs w-full">
+              <span className="font-label text-label-md text-on-background">{t.chronological_account}</span>
+              <textarea
+                name="chronological_account"
+                rows="4"
+                value={formData.chronological_account}
+                onChange={handleChange('chronological_account')}
+                className="w-full bg-surface text-on-surface border border-border rounded-sm p-md font-body text-body-md leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
               />
             </label>
-          ))}
+          </section>
+        </>
+      )}
+
+      {step === 'advocate' && (
+        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
+          <button
+            type="button"
+            onClick={() => setStep('complainant')}
+            className="shrink-0 bg-surface text-on-surface border border-border rounded-sm px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+          >
+            {t.back}
+          </button>
+          <button
+            type="button"
+            onClick={() => setStep('evidence')}
+            className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+          >
+            {t.next}
+          </button>
         </div>
-      </section>
+      )}
 
-      <section className="flex flex-col gap-lg pt-2xl border-t border-divider">
-        <h2 className="font-headline text-headline-md text-on-background">{t.section2}</h2>
-        <label className="flex flex-col gap-xs w-full">
-          <span className="font-label text-label-md text-on-background">{t.chronological_account}</span>
-          <textarea
-            name="chronological_account"
-            rows="4"
-            value={formData.chronological_account}
-            onChange={handleChange('chronological_account')}
-            className="w-full bg-surface text-on-surface border border-border rounded-sm p-md font-body text-body-md leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-          />
-        </label>
-      </section>
+      {step === 'evidence' && (
+        <section className="flex flex-col gap-lg pt-2xl border-t border-divider">
+          <h2 className="font-headline text-headline-md text-on-background">{t.section4}</h2>
 
-      <section className="flex flex-col gap-lg pt-2xl border-t border-divider">
-        <h2 className="font-headline text-headline-md text-on-background">{t.section3}</h2>
+          <label className="w-full bg-surface rounded-sm px-lg py-xl flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-state-change ease-state-change hover:opacity-90">
+            <span className="font-body text-body-md text-on-surface">{t.upload}</span>
+            <input type="file" multiple className="sr-only" onChange={handleFileAdd} />
+          </label>
 
-        <label className="w-full bg-surface rounded-sm px-lg py-xl flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-state-change ease-state-change hover:opacity-90">
-          <span className="font-body text-body-md text-on-surface">{t.upload}</span>
-          <input type="file" multiple className="sr-only" onChange={handleFileAdd} />
-        </label>
-
-        <div className="w-full bg-surface rounded-sm px-md">
-          <table className="w-full border-collapse text-left">
-            <tbody>
-              {evidenceFiles.map((file) => (
-                <tr key={file.id} className="border-b border-divider">
-                  <td className="py-md px-sm font-mono text-mono-md text-on-surface">{file.name}</td>
-                  <td className="py-md px-sm font-mono text-mono-sm tabular-nums text-on-surface">{file.size}</td>
-                  <td className="py-md px-sm text-right">
-                    <span className="inline-block bg-primary text-on-primary font-mono text-mono-sm px-sm py-xs rounded-sm">
-                      [OCR VERIFIED]
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div role="alert" className="bg-surface text-on-surface rounded-sm p-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
-          <div className="flex flex-col gap-xs">
-            <span className="font-label text-label-lg text-on-surface">
-              {t.aiCheck}: {missingCount} {t.missing}
-            </span>
-            <span className="font-body text-body-md text-on-surface">{t.missingDetail}</span>
+          <div className="w-full bg-surface rounded-sm px-md">
+            <table className="w-full border-collapse text-left">
+              <tbody>
+                {evidenceFiles.map((file) => (
+                  <tr key={file.id} className="border-b border-divider">
+                    <td className="py-md px-sm font-mono text-mono-md text-on-surface">{file.name}</td>
+                    <td className="py-md px-sm font-mono text-mono-sm tabular-nums text-on-surface">{file.size}</td>
+                    <td className="py-md px-sm text-right">
+                      <span className="inline-block bg-primary text-on-primary font-mono text-mono-sm px-sm py-xs rounded-sm">
+                        [OCR VERIFIED]
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+
+          <div role="alert" className="bg-surface text-on-surface rounded-sm p-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+            <div className="flex flex-col gap-xs">
+              <span className="font-label text-label-lg text-on-surface">
+                {t.aiCheck}: {missingCount} {t.missing}
+              </span>
+              <span className="font-body text-body-md text-on-surface">{t.missingDetail}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => missingFileInputRef.current?.click()}
+              className="shrink-0 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            >
+              {t.attach}
+            </button>
+            <input ref={missingFileInputRef} id="missing-file-input" type="file" className="sr-only" onChange={() => setMissingCount(0)} />
+          </div>
+        </section>
+      )}
+
+      {step === 'evidence' && (
+        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
           <button
             type="button"
-            onClick={() => missingFileInputRef.current?.click()}
-            className="shrink-0 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            onClick={() => setStep('advocate')}
+            className="shrink-0 bg-surface text-on-surface border border-border rounded-sm px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
-            {t.attach}
+            {t.back}
           </button>
-          <input ref={missingFileInputRef} id="missing-file-input" type="file" className="sr-only" onChange={() => setMissingCount(0)} />
-        </div>
-      </section>
-
-      <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
-        <div className="flex items-center gap-md">
           <button
             type="button"
-            onClick={() => setDraftSaved(true)}
-            className="bg-transparent text-on-background border border-transparent rounded-sm py-sm font-label text-label-lg underline underline-offset-4 transition-colors duration-state-change ease-state-change hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            onClick={() => setStep('review')}
+            className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
-            {t.saveDraft}
+            {t.next}
           </button>
-          {draftSaved && (
-            <span className="font-mono text-mono-sm text-on-background">Draft saved</span>
-          )}
         </div>
+      )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
-        >
-          {loading ? t.loading : t.submit}
-        </button>
-      </div>
+      {step === 'review' && (
+        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
+          <div className="flex items-center gap-md">
+            <button
+              type="button"
+              onClick={() => setDraftSaved(true)}
+              className="bg-transparent text-on-background border border-transparent rounded-sm py-sm font-label text-label-lg underline underline-offset-4 transition-colors duration-state-change ease-state-change hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            >
+              {t.saveDraft}
+            </button>
+            {draftSaved && (
+              <span className="font-mono text-mono-sm text-on-background">Draft saved</span>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+          >
+            {loading ? t.loading : t.submit}
+          </button>
+        </div>
+      )}
     </form>
   )
 }

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { listComplaints } from '@/api/cases.jsx'
-import { OFFICER_KPIS } from '@/utils/constant'
 
 export default function Dashboard() {
   const [searchParams] = useSearchParams()
@@ -78,20 +77,7 @@ export default function Dashboard() {
       </div>
 
       {!loading && !error && (
-        <section aria-label="Key metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
-          {OFFICER_KPIS.map((kpi) => (
-            <div key={kpi.id} className="bg-surface rounded-sm p-lg flex flex-col gap-sm">
-              <span className="font-label text-label-md tracking-wide uppercase text-on-surface">
-                {kpi.label}
-              </span>
-              <span className="font-display text-display-lg tabular-nums text-on-surface">{kpi.value}</span>
-              <span className="font-body text-body-sm text-on-surface">{kpi.delta}</span>
-            </div>
-          ))}
-        </section>
-      )}
-
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md pt-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md pt-sm">
         <div className="flex items-center">
           <label htmlFor="triage-search" className="sr-only">
             Search case ID or advocate
@@ -141,7 +127,8 @@ export default function Dashboard() {
             Awaiting Info ({awaitingCount})
           </button>
         </div>
-      </div>
+        </div>
+      )}
 
       {loading ? (
         <p className="font-body text-body-md text-on-background">Loading complaints...</p>
