@@ -96,6 +96,7 @@ export default function StepReview({ formData, files, onEdit, onToggleDeclaratio
           {strings.declaration}
         </span>
       </label>
+      {errors?.declaration && <p role="alert" className="font-body text-body-sm text-error">{errors.declaration}</p>}
     </main>
   )
 }
