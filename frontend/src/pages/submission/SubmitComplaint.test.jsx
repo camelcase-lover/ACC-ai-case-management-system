@@ -71,19 +71,19 @@ describe('SubmitComplaint.jsx', () => {
     expect(screen.getByLabelText(/Full Name/i)).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('tab', { name: /03\. Evidence/i }))
-    expect(screen.getByRole('alert')).toBeInTheDocument()
     expect(screen.getByText(/AI Completeness Check:/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Attach File/i })).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('tab', { name: /04\. Review/i }))
     expect(screen.getByRole('button', { name: /Save Draft/i })).toBeInTheDocument()
   })
 
-  it('shows an AI completeness check alert on Evidence tab', () => {
+  it('shows an AI completeness check status on Evidence tab', () => {
     renderWithLanguage(<SubmitComplaint />)
 
     fireEvent.click(screen.getByRole('tab', { name: /03\. Evidence/i }))
 
-    expect(screen.getByRole('alert')).toBeInTheDocument()
     expect(screen.getByText(/AI Completeness Check:/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Attach File/i })).toBeInTheDocument()
   })
 })

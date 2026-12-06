@@ -367,11 +367,6 @@ export default function SubmitComplaint() {
         <section className="flex flex-col gap-lg pt-2xl border-t border-divider">
           <h2 className="font-headline text-headline-md text-on-background">{t.section4}</h2>
 
-          <label className="w-full bg-surface rounded-sm px-lg py-xl flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-state-change ease-state-change hover:opacity-90">
-            <span className="font-body text-body-md text-on-surface">{t.upload}</span>
-            <input type="file" multiple className="sr-only" onChange={handleFileAdd} />
-          </label>
-
           <div className="w-full bg-surface rounded-sm px-md">
             <table className="w-full border-collapse text-left">
               <tbody>
@@ -386,24 +381,36 @@ export default function SubmitComplaint() {
                     </td>
                   </tr>
                 ))}
+                {evidenceFiles.length === 0 && (
+                  <tr>
+                    <td colSpan={3} className="py-lg text-center font-body text-body-md text-on-surface/70">
+                      No files attached yet.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
 
-          <div role="alert" className="bg-surface text-on-surface rounded-sm p-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
-            <div className="flex flex-col gap-xs">
-              <span className="font-label text-label-lg text-on-surface">
-                {t.aiCheck}: {missingCount} {t.missing}
-              </span>
+          <div className="flex flex-col gap-sm">
+            <span className="font-label text-label-lg text-on-surface">
+              {missingCount > 0
+                ? `${t.aiCheck}: ${missingCount} ${t.missing}`
+                : `${t.aiCheck}: All documents verified`}
+            </span>
+            {missingCount > 0 && (
               <span className="font-body text-body-md text-on-surface">{t.missingDetail}</span>
+            )}
+            <div>
+              <button
+                type="button"
+                onClick={() => missingFileInputRef.current?.click()}
+                className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+              >
+                {t.attach}
+              </button>
+              <input ref={missingFileInputRef} type="file" multiple className="sr-only" onChange={handleFileAdd} />
             </div>
-            <button
-              type="button"
-              onClick={() => missingFileInputRef.current?.click()}
-              className="shrink-0 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
-            >
-              {t.attach}
-            </button>
           </div>
         </section>
       )}
