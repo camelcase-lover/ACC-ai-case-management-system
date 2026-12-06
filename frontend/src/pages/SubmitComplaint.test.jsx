@@ -47,7 +47,7 @@ async function completeRequiredSteps({ attachEvidence = false } = {}) {
 
   if (attachEvidence) {
     const file = new File(['supporting evidence'], 'receipt.pdf', { type: 'application/pdf' })
-    fireEvent.change(screen.getByLabelText(/Files/i), { target: { files: [file] } })
+    fireEvent.change(screen.getByLabelText('Files', { selector: 'input[type="file"]' }), { target: { files: [file] } })
     clickButton('Continue')
     return file
   }
