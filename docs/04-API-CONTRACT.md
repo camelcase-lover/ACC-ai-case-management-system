@@ -110,6 +110,8 @@ Request JSON:
 
 Validation:
 - `complainantName`, `advocateName`, `incidentSummary` required
+- `advocateLskNumber`, `disputeCategory`, and `incidentDate` are optional for backward compatibility; when supplied, the date must be a valid `YYYY-MM-DD` date
+- `advocateLskNumber` is stored as text (not numeric) so leading zeros and formatting are preserved
 - `claimedAmount` optional; if present, valid decimal >= 0
 - `currency` optional; default `KES`
 - phone/email optional but must be valid format if provided
