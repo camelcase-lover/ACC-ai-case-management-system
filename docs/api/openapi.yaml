@@ -528,6 +528,9 @@ components:
         complainantCounty: { type: string }
         advocateName: { type: string }
         advocateFirm: { type: string }
+        advocateLskNumber: { type: string }
+        disputeCategory: { type: string }
+        incidentDate: { type: string, format: date }
         incidentSummary: { type: string }
         claimedAmount: { type: string }
         currency: { type: string }
