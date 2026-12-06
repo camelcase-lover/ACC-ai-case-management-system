@@ -60,11 +60,12 @@ export default function SubmitComplaint() {
     const nextErrors = {}
     if (step === 1) {
       if (!formData.fullName.trim()) nextErrors.fullName = i18n.errorRequired
-      if (!formData.phone.trim()) nextErrors.phone = i18n.errorRequired
+      if (formData.phone.trim() && !/^\+?[0-9\s()-]{7,20}$/.test(formData.phone.trim())) {
+        nextErrors.phone = i18n.errorPhone
+      }
       if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
         nextErrors.email = i18n.errorEmail
       }
-      if (!formData.county) nextErrors.county = i18n.errorRequired
     }
     if (step === 2) {
       if (!formData.advocateName.trim()) nextErrors.advocateName = i18n.errorAdvocate
