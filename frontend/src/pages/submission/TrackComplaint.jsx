@@ -147,7 +147,7 @@ export default function TrackComplaint() {
 
         {error === 'NOT_FOUND' && (
           <section className="bg-surface rounded-sm p-lg">
-            <p className="font-body text-body-md text-on-surface">
+            <p className="font-body text-body-md text-error">
               No case found matching reference "{query}". Please verify your case reference number and try again.
             </p>
           </section>
