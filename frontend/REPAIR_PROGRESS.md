@@ -76,3 +76,7 @@ Changes are being committed through the GitHub repository connector; this sessio
 - `b07ae4c` — multipart request header test.
 - `1f5678b` / `8eafd7e` / `d9d4a5f` — mobile drawer and step-sheet layering/accessibility fixes.
 - `6e8610c` — full-bleed mobile intake shell.
+- `71f2959` / `1cdb190` — preserve free-text county and dispute category entry.
+- `80edb7e` / `88e7d2e` — align optional contact fields with the API contract.
+- `f1753e7` — align the retained legacy form's request keys.
+- `2e23c00` — multipart request test fixture.
