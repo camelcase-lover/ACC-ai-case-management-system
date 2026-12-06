@@ -72,4 +72,7 @@ Changes are being committed through the GitHub repository connector; this sessio
 - `eda2b4b` — camera/gallery/file picker wiring.
 - `deb6a2c` — evidence file validation.
 - `1f1d46c` / `0689848` — public/officer desktop layout constraints.
-- `a4f1b95` — responsive intake submission and upload tests.
+- `a4f1b95` / `d6f5511` — responsive intake submission and upload tests.
+- `b07ae4c` — multipart request header test.
+- `1f5678b` / `8eafd7e` / `d9d4a5f` — mobile drawer and step-sheet layering/accessibility fixes.
+- `6e8610c` — full-bleed mobile intake shell.
