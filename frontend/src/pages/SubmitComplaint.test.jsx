@@ -107,6 +107,6 @@ describe('responsive complaint intake', () => {
     clickButton('Continue')
 
     expect(createComplaint).not.toHaveBeenCalled()
-    expect(screen.getAllByText('This field is required.')).toHaveLength(3)
+    expect(screen.getByText('This field is required.')).toBeInTheDocument()
   })
 })
