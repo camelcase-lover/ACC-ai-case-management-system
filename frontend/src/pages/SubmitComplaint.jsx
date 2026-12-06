@@ -272,7 +272,7 @@ export default function SubmitComplaint() {
       </div>
 
       <div className="md:hidden">
-        <StepSheet open={sheetOpen} onClose={() => setSheetOpen(false)} currentStep={currentStep} strings={i18n} />
+        <StepSheet open={sheetOpen} onClose={() => setSheetOpen(false)} currentStep={currentStep} strings={i18n} onSelectStep={setCurrentStep} />
         <StickyActionBar
           primaryLabel={currentStep === 4 ? i18n.submitComplaintBtn : i18n.continue}
           onPrimary={handleContinue}
