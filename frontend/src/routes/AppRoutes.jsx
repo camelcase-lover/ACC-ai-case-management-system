@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import PublicLayout from '@/pages/PublicLayout/PublicLayout'
 import OfficerLayout from '@/pages/acc-officer/OfficerLayout'
-import SubmitComplaint from '@/pages/submission/SubmitComplaint'
+import SubmitComplaint from '@/pages/SubmitComplaint'
 import TrackComplaint from '@/pages/submission/TrackComplaint'
 import Dashboard from '@/pages/acc-officer/Dashboard'
 import Complaints from '@/pages/acc-officer/Complaints'
