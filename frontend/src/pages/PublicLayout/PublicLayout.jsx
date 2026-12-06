@@ -53,7 +53,7 @@ export default function PublicLayout() {
         </div>
       </header>
 
-      <main className="w-full max-w-7xl mx-auto px-md py-xl md:px-lg md:py-2xl flex-1">
+      <main className={`w-full max-w-7xl mx-auto flex-1 ${['/', '/submit'].includes(location.pathname) ? 'px-0 py-0 md:px-lg md:py-2xl' : 'px-md py-xl md:px-lg md:py-2xl'}`}>
         <Outlet />
       </main>
     </LanguageProvider>
