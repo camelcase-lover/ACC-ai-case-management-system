@@ -147,7 +147,21 @@ export default function SubmitComplaint() {
   }
 
   const handleFileAdd = (newFiles) => {
-    const added = newFiles.map((file) => ({
+    const allowedTypes = new Set(['application/pdf', 'image/jpeg', 'image/png'])
+    const allowedExtensions = /\.(pdf|jpe?g|png)$/i
+    const validFiles = newFiles.filter((file) => {
+      const validType = allowedTypes.has(file.type) || allowedExtensions.test(file.name)
+      const validSize = file.size <= 10 * 1024 * 1024
+      return validType && validSize
+    })
+
+    if (validFiles.length !== newFiles.length) {
+      setSubmissionError('Only PDF, JPG, and PNG files up to 10 MB each are accepted.')
+    } else {
+      setSubmissionError(null)
+    }
+
+    const added = validFiles.map((file) => ({
       id: `doc-${Date.now()}-${Math.random().toString(36).slice(2)}`,
       name: file.name,
       size: `${Math.max(1, Math.round(file.size / 1024))} KB`,
