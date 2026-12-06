@@ -9,6 +9,9 @@
  * @property {string} [complainantCounty]
  * @property {string} advocateName
  * @property {string} [advocateFirm]
+ * @property {string} [advocateLskNumber]
+ * @property {string} [disputeCategory]
+ * @property {string} [incidentDate] - YYYY-MM-DD
  * @property {string} incidentSummary
  * @property {string} [claimedAmount] - decimal string
  * @property {string} [currency] - ISO 4217, default KES

@@ -1,8 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Dashboard from '@/pages/acc-officer/Dashboard'
-import { MOCK_CASES, OFFICER_KPIS } from '@/utils/constant'
 
 vi.mock('@/api/cases.jsx', () => ({
   listComplaints: vi.fn(),
@@ -11,31 +10,33 @@ vi.mock('@/api/cases.jsx', () => ({
 import { listComplaints } from '@/api/cases.jsx'
 const mockListComplaints = vi.mocked(listComplaints)
 
-// Verify mock data renders correctly through the API layer
-describe('Mock-data fallback strategy', () => {
-  beforeEach(() => {
-    mockListComplaints.mockReset()
-  })
+const mockQueueItems = [
+  {
+    id: 'ACC-2026-0419',
+    reference: 'ACC-2026-0419',
+    complainantName: 'David Mwangi Kamau',
+    advocateName: 'Adv. Kelvin Ochieng Otieno',
+    primaryCategory: 'Withholding Client Funds',
+    confidence: 0.94,
+    claimedAmount: '1450000',
+    currency: 'KES',
+    slaDueAt: '2026-12-06T17:00:00Z',
+    status: 'investigation',
+    severity: 'HIGH',
+  },
+]
 
-  afterEach(() => {
-    vi.restoreAllMocks()
-  })
+beforeEach(() => {
+  mockListComplaints.mockReset()
+})
 
-  it('Dashboard renders mock case data when API returns MOCK_CASES-derived items', async () => {
-    const items = MOCK_CASES.map((c) => ({
-      id: c.id,
-      reference: c.id,
-      complainantName: c.complainant.fullName,
-      advocateName: c.advocate.fullName,
-      primaryCategory: c.aiClassification.primaryCategory,
-      confidence: c.aiClassification.confidence,
-      claimedAmount: String(c.claimAmountKes),
-      currency: 'KES',
-      slaDueAt: c.slaDueAt,
-      status: c.status,
-      severity: c.severity,
-    }))
-    mockListComplaints.mockResolvedValue({ items, limit: 20, offset: 0, total: items.length })
+afterEach(() => {
+  vi.restoreAllMocks()
+})
+
+describe('Dashboard uses API client (no mock data fallback)', () => {
+  it('fetches complaints from the API client', async () => {
+    mockListComplaints.mockResolvedValue({ items: mockQueueItems, limit: 20, offset: 0, total: 1 })
 
     render(
       <MemoryRouter>
@@ -46,43 +47,35 @@ describe('Mock-data fallback strategy', () => {
     await waitFor(() => {
       expect(screen.getByText('ACC-2026-0419')).toBeInTheDocument()
     })
+    expect(mockListComplaints).toHaveBeenCalled()
+  })
 
-    // All mock cases should appear in the table
-    MOCK_CASES.forEach((c) => {
-      expect(screen.getByText(c.id)).toBeInTheDocument()
-    })
+  it('shows empty state when API returns no items', async () => {
+    mockListComplaints.mockResolvedValue({ items: [], limit: 20, offset: 0, total: 0 })
 
-    // KPI cards should use OFFICER_KPIS mock data
-    OFFICER_KPIS.forEach((kpi) => {
-      expect(screen.getByText(kpi.label)).toBeInTheDocument()
-      expect(screen.getByText(String(kpi.value))).toBeInTheDocument()
+    render(
+      <MemoryRouter>
+        <Dashboard />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('No cases found')).toBeInTheDocument()
     })
   })
 
-  it('Mock case data has deterministic claim amounts', () => {
-    MOCK_CASES.forEach((c) => {
-      expect(typeof c.claimAmountKes).toBe('number')
-      expect(c.claimAmountKes).toBeGreaterThan(0)
-    })
-  })
+  it('does not render mock case data when API fails', async () => {
+    mockListComplaints.mockRejectedValue(new Error('API error'))
 
-  it('Mock case data has LSK numbers in mono format', () => {
-    MOCK_CASES.forEach((c) => {
-      expect(c.advocate.lskNumber).toMatch(/^P\.\d+\/\d+\/\d+$/)
-    })
-  })
+    render(
+      <MemoryRouter>
+        <Dashboard />
+      </MemoryRouter>
+    )
 
-  it('Mock case data has valid status values', () => {
-    const validStatuses = ['submitted', 'triage', 'awaiting_info', 'investigation', 'ihadr_mediation', 'tribunal_referral', 'resolved']
-    MOCK_CASES.forEach((c) => {
-      expect(validStatuses).toContain(c.status)
+    await waitFor(() => {
+      expect(screen.getByText(/API error/)).toBeInTheDocument()
     })
-  })
-
-  it('Mock case severity values are valid', () => {
-    const validSeverities = ['HIGH', 'MEDIUM', 'LOW']
-    MOCK_CASES.forEach((c) => {
-      expect(validSeverities).toContain(c.severity)
-    })
+    expect(screen.queryByText('ACC-2026-0419')).not.toBeInTheDocument()
   })
 })

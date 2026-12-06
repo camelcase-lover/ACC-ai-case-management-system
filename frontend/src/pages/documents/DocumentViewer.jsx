@@ -2,12 +2,12 @@ export default function DocumentViewer({ documents }) {
   return (
     <div className="flex flex-col gap-md">
       {documents.map((doc) => (
-        <div key={doc.id} className="flex flex-wrap items-center justify-between gap-md pb-md border-b border-divider">
+        <div key={doc.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md pb-md border-b border-divider">
           <div className="flex flex-col gap-xs">
-            <span className="font-mono text-mono-md text-on-surface">{doc.name}</span>
+            <span className="font-mono text-mono-md text-on-surface break-all">{doc.name}</span>
             <span className="font-mono text-mono-sm tabular-nums text-on-surface">{doc.size}</span>
           </div>
-          <span className="inline-block bg-primary text-on-primary font-mono text-mono-sm px-sm py-xs rounded-sm">
+          <span className="inline-block bg-primary text-on-primary font-mono text-mono-sm px-sm py-xs rounded-sm self-start">
             OCR VERIFIED
           </span>
         </div>

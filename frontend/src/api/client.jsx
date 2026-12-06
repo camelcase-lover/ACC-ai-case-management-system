@@ -35,10 +35,16 @@ async function request(input, init = {}) {
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS)
 
   try {
+    const headers = new Headers(init.headers || {})
+    const isMultipart = typeof FormData !== 'undefined' && init.body instanceof FormData
+    if (!isMultipart && !headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json')
+    }
+
     const res = await fetch(input, {
       ...init,
       signal: controller.signal,
-      headers: { 'Content-Type': 'application/json', ...init.headers },
+      headers,
     })
     clearTimeout(timeout)
 

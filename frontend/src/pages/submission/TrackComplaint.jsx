@@ -4,11 +4,12 @@ import { CASE_STATUSES } from '@/utils/constant'
 import { trackComplaint } from '@/api/complaints.jsx'
 import { uploadDocument } from '@/api/documents.jsx'
 import { ApiError } from '@/api/client.jsx'
+import { useLanguage } from '@/context/LanguageContext'
 
 export default function TrackComplaint() {
+  const { lang } = useLanguage()
   const [searchParams] = useSearchParams()
   const [query, setQuery] = useState(searchParams.get('id') || '')
-  const [lang, setLang] = useState('EN')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [caseData, setCaseData] = useState(null)
@@ -89,12 +90,12 @@ export default function TrackComplaint() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                className="w-full md:w-80 min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? 'Looking up...' : 'Lookup Case'}
               </button>
@@ -132,11 +133,11 @@ export default function TrackComplaint() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                className="w-full md:w-80 min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
               />
               <button
                 type="submit"
-                className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+                className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
               >
                 Lookup Case
               </button>
@@ -146,7 +147,7 @@ export default function TrackComplaint() {
 
         {error === 'NOT_FOUND' && (
           <section className="bg-surface rounded-sm p-lg">
-            <p className="font-body text-body-md text-on-surface">
+            <p className="font-body text-body-md text-error">
               No case found matching reference "{query}". Please verify your case reference number and try again.
             </p>
           </section>
@@ -177,11 +178,11 @@ export default function TrackComplaint() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              className="w-full md:w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
             />
             <button
               type="submit"
-              className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+              className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
             >
               Lookup Case
             </button>
@@ -246,12 +247,12 @@ export default function TrackComplaint() {
           Attach your signed retainer or fee agreement to verify agreed legal fee deductions.
         </p>
 
-        <div className="shrink-0">
+        <div className="flex flex-col gap-sm shrink-0">
           <input id="upload-requested-doc" type="file" className="sr-only" onChange={handleUpload} />
           <button
             type="button"
             onClick={() => document.getElementById('upload-requested-doc')?.click()}
-            className="bg-primary text-on-primary border border-primary rounded-sm px-md py-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            className="w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md py-sm font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
             Upload Document
           </button>
