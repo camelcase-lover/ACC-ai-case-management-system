@@ -90,7 +90,7 @@ export default function TrackComplaint() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                className="w-full md:w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
               />
               <button
                 type="submit"
@@ -133,7 +133,7 @@ export default function TrackComplaint() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                className="w-full md:w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
               />
               <button
                 type="submit"
@@ -178,7 +178,7 @@ export default function TrackComplaint() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              className="w-full md:w-80 bg-surface text-on-surface border border-border rounded-sm px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
             />
             <button
               type="submit"
@@ -247,7 +247,7 @@ export default function TrackComplaint() {
           Attach your signed retainer or fee agreement to verify agreed legal fee deductions.
         </p>
 
-        <div className="shrink-0">
+        <div className="flex flex-col gap-sm shrink-0">
           <input id="upload-requested-doc" type="file" className="sr-only" onChange={handleUpload} />
           <button
             type="button"

@@ -198,8 +198,8 @@ export default function SubmitComplaint() {
     )
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2xl" noValidate>
+    return (
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2xl" noValidate>
       {error && (
         <div role="alert" className="bg-surface text-on-surface rounded-sm p-lg flex flex-col gap-sm">
           <span className="font-label text-label-lg text-on-surface">Error</span>
@@ -215,7 +215,7 @@ export default function SubmitComplaint() {
         <p className="font-body text-body-lg text-on-background text-pretty">{t.subtitle}</p>
       </div>
 
-      <nav aria-label="Complaint submission steps" className="flex flex-wrap items-center gap-x-xl gap-y-sm pb-sm border-b border-divider">
+      <nav aria-label="Complaint submission steps" className="flex flex-wrap items-center gap-x-xl gap-y-sm pb-sm border-b border-divider md:flex-nowrap">
         <button
           type="button"
           role="tab"
@@ -288,7 +288,7 @@ export default function SubmitComplaint() {
       )}
 
       {step === 'complainant' && (
-        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
+        <div className="pt-xl border-t border-divider flex flex-col items-center justify-between gap-md md:flex-row">
           <button
             type="button"
             onClick={() => setStep('advocate')}
@@ -345,7 +345,7 @@ export default function SubmitComplaint() {
       )}
 
       {step === 'advocate' && (
-        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
+        <div className="pt-xl border-t border-divider flex flex-col items-center justify-between gap-md md:flex-row">
           <button
             type="button"
             onClick={() => setStep('complainant')}
@@ -367,7 +367,7 @@ export default function SubmitComplaint() {
         <section className="flex flex-col gap-lg pt-2xl border-t border-divider">
           <h2 className="font-headline text-headline-md text-on-background">{t.section4}</h2>
 
-          <div className="w-full bg-surface rounded-sm px-md">
+          <div className="w-full bg-surface rounded-sm px-md overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <tbody>
                 {evidenceFiles.map((file) => (
@@ -416,7 +416,7 @@ export default function SubmitComplaint() {
       )}
 
       {step === 'evidence' && (
-        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
+        <div className="pt-xl border-t border-divider flex flex-col items-center justify-between gap-md md:flex-row">
           <button
             type="button"
             onClick={() => setStep('advocate')}
@@ -435,7 +435,7 @@ export default function SubmitComplaint() {
       )}
 
       {step === 'review' && (
-        <div className="pt-xl border-t border-divider flex items-center justify-between gap-md">
+        <div className="pt-xl border-t border-divider flex flex-col items-center justify-between gap-md md:flex-row">
           <div className="flex items-center gap-md">
             <button
               type="button"

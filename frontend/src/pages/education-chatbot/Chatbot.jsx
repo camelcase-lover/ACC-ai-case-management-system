@@ -27,7 +27,7 @@ export default function Chatbot({ placeholderQuestion = 'Ask a legal question...
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="flex items-center gap-sm pt-sm border-t border-divider" noValidate>
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row sm:items-center gap-sm pt-sm border-t border-divider" noValidate>
         <label htmlFor="chatbot-input" className="sr-only">
           Chatbot question
         </label>
@@ -37,7 +37,7 @@ export default function Chatbot({ placeholderQuestion = 'Ask a legal question...
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder={placeholderQuestion}
-          className="flex-1 min-w-0 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+          className="w-full sm:w-auto flex-1 min-w-0 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
         />
         <button
           type="submit"

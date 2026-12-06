@@ -71,7 +71,7 @@ export default function Cases() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search case ID or advocate..."
-          className="w-72 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+          className="w-full md:w-72 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
         />
       </div>
 

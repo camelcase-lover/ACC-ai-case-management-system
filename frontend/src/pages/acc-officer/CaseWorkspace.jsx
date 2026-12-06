@@ -331,44 +331,44 @@ export default function CaseWorkspace() {
                           {tx.reviewStatus}
                         </td>
                         <td className="pb-md">
-                          <div className="flex flex-col gap-sm">
-                            <input
-                              id={`correction-${tx.id}`}
-                              type="text"
-                              value={corrections[tx.id] || ''}
-                              onChange={(e) =>
-                                setCorrections({ ...corrections, [tx.id]: e.target.value })
-                              }
-                              placeholder="Corrected amount"
-                              className="w-48 bg-surface text-on-surface border border-border rounded-sm px-md font-mono text-mono-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-                            />
-                            <div className="flex gap-xs">
-                              <button
-                                type="button"
-                                disabled={reviewingId === tx.id}
-                                onClick={() => handleReviewTransaction(tx.id, 'confirmed')}
-                                className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                              >
-                                Confirm
-                              </button>
-                              <button
-                                type="button"
-                                disabled={reviewingId === tx.id}
-                                onClick={() => handleReviewTransaction(tx.id, 'corrected')}
-                                className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                              >
-                                Correct
-                              </button>
-                              <button
-                                type="button"
-                                disabled={reviewingId === tx.id}
-                                onClick={() => handleReviewTransaction(tx.id, 'rejected')}
-                                className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                              >
-                                Reject
-                              </button>
+                            <div className="flex flex-col gap-sm">
+                              <input
+                                id={`correction-${tx.id}`}
+                                type="text"
+                                value={corrections[tx.id] || ''}
+                                onChange={(e) =>
+                                  setCorrections({ ...corrections, [tx.id]: e.target.value })
+                                }
+                                placeholder="Corrected amount"
+                                className="w-full md:w-48 bg-surface text-on-surface border border-border rounded-sm px-md font-mono text-mono-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                              />
+                              <div className="flex flex-col gap-xs sm:flex-row">
+                                <button
+                                  type="button"
+                                  disabled={reviewingId === tx.id}
+                                  onClick={() => handleReviewTransaction(tx.id, 'confirmed')}
+                                  className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                  Confirm
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={reviewingId === tx.id}
+                                  onClick={() => handleReviewTransaction(tx.id, 'corrected')}
+                                  className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                  Correct
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={reviewingId === tx.id}
+                                  onClick={() => handleReviewTransaction(tx.id, 'rejected')}
+                                  className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                  Reject
+                                </button>
+                              </div>
                             </div>
-                          </div>
                         </td>
                       </tr>
                     ))}
@@ -384,7 +384,7 @@ export default function CaseWorkspace() {
               </div>
 
               {reconciliation && (
-                <div className="mt-lg grid grid-cols-3 gap-lg border-t border-divider pt-lg">
+                <div className="mt-lg grid grid-cols-1 md:grid-cols-3 gap-lg border-t border-divider pt-lg">
                   <div className="flex flex-col gap-xs">
                     <span className="font-body text-body-sm text-on-surface/70">Claimed amount</span>
                     <span className="font-mono text-mono-sm tabular-nums text-on-surface">

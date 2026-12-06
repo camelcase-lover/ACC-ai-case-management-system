@@ -53,7 +53,7 @@ export default function OfficerLayout() {
         </div>
       </header>
 
-      <main className="w-full mx-auto px-lg py-2xl flex-1" style={{ maxWidth: 1120 }}>
+      <main className="w-full mx-auto px-lg py-2xl flex-1" style={{ maxWidth: '100%' }}>
         <Outlet />
       </main>
     </>

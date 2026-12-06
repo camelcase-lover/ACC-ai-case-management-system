@@ -77,8 +77,8 @@ export default function Dashboard() {
       </div>
 
       {!loading && !error && (
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md pt-sm">
-        <div className="flex items-center">
+        <div className="flex flex-col items-center gap-md md:flex-row md:items-center md:justify-between gap-md pt-sm">
+        <div className="flex items-center w-full md:w-auto">
           <label htmlFor="triage-search" className="sr-only">
             Search case ID or advocate
           </label>
@@ -88,11 +88,11 @@ export default function Dashboard() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search case ID or advocate..."
-            className="w-72 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            className="w-full md:w-72 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
           />
         </div>
 
-        <div className="flex items-center gap-lg" role="tablist" aria-label="Queue filters">
+        <div className="flex items-center gap-lg w-full md:w-auto justify-center md:justify-start" role="tablist" aria-label="Queue filters">
           <button
             type="button"
             role="tab"
