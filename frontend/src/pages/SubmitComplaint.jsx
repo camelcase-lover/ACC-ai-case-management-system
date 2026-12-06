@@ -203,6 +203,7 @@ export default function SubmitComplaint() {
           <StepReview
             formData={formData}
             files={files}
+            errors={errors}
             onEdit={(step) => {
               setCurrentStep(STEP_KEYS.indexOf(step) + 1)
               setSheetOpen(false)
