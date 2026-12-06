@@ -1,12 +1,12 @@
 import FormField from '@/components/form/FormField'
 
 const COUNTIES = [
-  { value: 'nairobi', label: 'nairobi' },
-  { value: 'mombasa', label: 'mombasa' },
-  { value: 'kisumu', label: 'kisumu' },
-  { value: 'nakuru', label: 'nakuru' },
-  { value: 'kiambu', label: 'kiambu' },
-  { value: 'uasin-gishu', label: 'uasinGishu' },
+  { value: 'Nairobi', label: 'nairobi' },
+  { value: 'Mombasa', label: 'mombasa' },
+  { value: 'Kisumu', label: 'kisumu' },
+  { value: 'Nakuru', label: 'nakuru' },
+  { value: 'Kiambu', label: 'kiambu' },
+  { value: 'Uasin Gishu', label: 'uasinGishu' },
 ]
 
 export default function StepComplainant({ formData, errors, onChange, strings }) {
