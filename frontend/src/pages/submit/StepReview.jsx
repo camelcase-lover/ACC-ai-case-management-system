@@ -1,4 +1,4 @@
-export default function StepReview({ formData, files, onEdit, onToggleDeclaration, declarationChecked, strings }) {
+export default function StepReview({ formData, files, errors, onEdit, onToggleDeclaration, declarationChecked, strings }) {
   return (
     <main className="flex-1 px-md py-md flex flex-col gap-md">
       <div className="flex flex-col gap-xs">
