@@ -58,7 +58,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-xl">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-md">
+      <div className="flex min-h-[112px] flex-col items-start justify-between gap-md sm:min-h-[120px] sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-xs">
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance">
             Case Triage & Overview
@@ -70,7 +70,7 @@ export default function Dashboard() {
 
         <button
           type="button"
-          className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+          className="shrink-0 w-auto self-end min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
         >
           + Log Manual Intake
         </button>
