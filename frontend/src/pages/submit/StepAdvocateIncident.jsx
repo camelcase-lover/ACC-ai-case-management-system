@@ -57,6 +57,7 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
           inputMode="decimal"
           value={formData.claimedAmount || ''}
           onChange={(e) => onChange('claimedAmount', e.target.value)}
+          error={errors.claimedAmount}
         />
         <FormField
           id="incidentDate"
