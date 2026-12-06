@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 const CameraIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86c.97 0 1.37.614 1.282 1.09l.812 1.22a2 2 0 001.664.89h.93a2 2 0 012 2c0 1.134-.855 2.058-1.93 2.163a2 2 0 01-1.664.89l-.812-1.22A2 2 0 0013.24 7h-.93c-.97 0-1.37.614-1.282 1.09l.812 1.22a2 2 0 011.664-.89h-.93a2 2 0 01-2 2c0 1.134-.855 2.058-1.93 2.163a2 2 0 01-1.664.89l-.812-1.22A2 2 0 007.07 11H5a2 2 0 01-2-2c0-1.134.855-2.058 1.93-2.163zm0 0a2 2 0 00-1.93-2.163A2 2 0 013 9c0 1.134-.855 2.058-1.93 2.163a2 2 0 01-1.664.89l-.812-1.22A2 2 0 007.07 11H5z" />
@@ -25,9 +27,13 @@ const DeleteIcon = () => (
 )
 
 export default function FileUploader({ files, onRemove, onAdd }) {
+  const cameraInputRef = useRef(null)
+  const galleryInputRef = useRef(null)
+
   const handleFiles = (e) => {
     const newFiles = Array.from(e.target.files || [])
     if (newFiles.length) onAdd(newFiles)
+    e.target.value = ''
   }
 
   return (
@@ -41,6 +47,7 @@ export default function FileUploader({ files, onRemove, onAdd }) {
       <div className="grid grid-cols-3 gap-sm">
         <button
           type="button"
+          onClick={() => cameraInputRef.current?.click()}
           className="min-h-[72px] bg-background text-on-surface border border-border rounded-sm p-sm font-label text-label-md flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
         >
           <CameraIcon />
@@ -48,15 +55,18 @@ export default function FileUploader({ files, onRemove, onAdd }) {
         </button>
         <button
           type="button"
+          onClick={() => galleryInputRef.current?.click()}
           className="min-h-[72px] bg-background text-on-surface border border-border rounded-sm p-sm font-label text-label-md flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
         >
           <GalleryIcon />
           <span>Gallery</span>
         </button>
+        <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="sr-only" onChange={handleFiles} />
+        <input ref={galleryInputRef} type="file" accept="image/*" multiple className="sr-only" onChange={handleFiles} />
         <label className="min-h-[72px] bg-background text-on-surface border border-border rounded-sm p-sm font-label text-label-md flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer">
           <UploadIcon />
           <span>Files</span>
-          <input type="file" multiple className="sr-only" onChange={handleFiles} />
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple className="sr-only" onChange={handleFiles} />
         </label>
       </div>
       {files.length > 0 && (
