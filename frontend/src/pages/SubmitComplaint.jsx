@@ -241,7 +241,7 @@ export default function SubmitComplaint() {
           )}
           <SubmitSuccess reference={reference} onCopy={handleCopy} copied={copyState === 'copied'} strings={i18n} />
           <div className="px-md pb-xl flex justify-end">
-            <button type="button" onClick={() => navigate(`/track?id=${encodeURIComponent(reference)}`)} className="min-h-[48px] w-full md:w-auto bg-primary text-on-primary border border-primary rounded-sm px-xl py-md font-label text-label-lg">
+            <button type="button" onClick={() => navigate(`/track?id=${encodeURIComponent(reference)}`)} className="min-h-[48px] w-auto bg-primary text-on-primary border border-primary rounded-sm px-xl py-md font-label text-label-lg">
               {i18n.trackCaseBtn}
             </button>
           </div>
