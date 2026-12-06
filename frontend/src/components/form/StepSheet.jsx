@@ -1,14 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-
 const STEPS = [
-  { key: 'complainant', label: 'complainant', to: '/' },
-  { key: 'advocate', label: 'advocateIncident', to: '/submit' },
-  { key: 'evidence', label: 'evidence', to: '/submit' },
-  { key: 'review', label: 'review', to: '/submit' },
+  { key: 'complainant', label: 'complainant' },
+  { key: 'advocate', label: 'advocateIncident' },
+  { key: 'evidence', label: 'evidence' },
+  { key: 'review', label: 'review' },
 ]
 
-export default function StepSheet({ open, onClose, currentStep, strings }) {
+export default function StepSheet({ open, onClose, currentStep, strings, onSelectStep }) {
   const sheetRef = useRef(null)
 
   useEffect(() => {
@@ -57,10 +55,14 @@ export default function StepSheet({ open, onClose, currentStep, strings }) {
             const current = n === currentStep
             const upcoming = n > currentStep
             return (
-              <Link
+              <button
                 key={step.key}
-                to={step.to}
-                onClick={onClose}
+                type="button"
+                disabled={upcoming}
+                onClick={() => {
+                  onSelectStep?.(n)
+                  onClose()
+                }}
                 className={`min-h-[56px] w-full py-sm flex items-center justify-between gap-sm text-left cursor-pointer transition-colors duration-state-change ease-state-change ${
                   done
                     ? 'text-on-surface hover:bg-background'
@@ -92,7 +94,7 @@ export default function StepSheet({ open, onClose, currentStep, strings }) {
                     {strings.upcoming}
                   </span>
                 )}
-              </Link>
+              </button>
             )
           })}
         </nav>
