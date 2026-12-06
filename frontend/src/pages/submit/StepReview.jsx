@@ -1,4 +1,4 @@
-export default function StepReview({ formData, files, onEdit, onToggleDeclaration, declarationChecked, strings }) {
+export default function StepReview({ formData, files, errors, onEdit, onToggleDeclaration, declarationChecked, strings }) {
   return (
     <main className="flex-1 px-md py-md flex flex-col gap-md">
       <div className="flex flex-col gap-xs">
@@ -21,15 +21,9 @@ export default function StepReview({ formData, files, onEdit, onToggleDeclaratio
             <dt className="font-label text-label-sm uppercase text-muted">Full Name</dt>
             <dd className="font-body text-body-md text-on-surface">{formData.fullName || '—'}</dd>
           </div>
-          <div className="grid grid-cols-2 gap-md">
-            <div className="flex flex-col gap-xs">
-              <dt className="font-label text-label-sm uppercase text-muted">ID Number</dt>
-              <dd className="font-mono text-mono-md text-on-surface tabular-nums">{formData.idNumber || '—'}</dd>
-            </div>
-            <div className="flex flex-col gap-xs">
-              <dt className="font-label text-label-sm uppercase text-muted">County</dt>
-              <dd className="font-body text-body-md text-on-surface">{formData.county || '—'}</dd>
-            </div>
+          <div className="flex flex-col gap-xs">
+            <dt className="font-label text-label-sm uppercase text-muted">County</dt>
+            <dd className="font-body text-body-md text-on-surface">{formData.county || '—'}</dd>
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Phone &amp; Email</dt>
@@ -48,6 +42,18 @@ export default function StepReview({ formData, files, onEdit, onToggleDeclaratio
           <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Advocate &amp; Firm</dt>
             <dd className="font-body text-body-md text-on-surface">{formData.advocateName || '—'} — {formData.lawFirm || '—'}</dd>
+          </div>
+          <div className="flex flex-col gap-xs">
+            <dt className="font-label text-label-sm uppercase text-muted">LSK Practising Number</dt>
+            <dd className="font-mono text-mono-md text-on-surface">{formData.lskNumber || '—'}</dd>
+          </div>
+          <div className="flex flex-col gap-xs">
+            <dt className="font-label text-label-sm uppercase text-muted">Dispute Category</dt>
+            <dd className="font-body text-body-md text-on-surface">{formData.disputeCategory || '—'}</dd>
+          </div>
+          <div className="flex flex-col gap-xs">
+            <dt className="font-label text-label-sm uppercase text-muted">Disputed Amount (KES)</dt>
+            <dd className="font-mono text-mono-md text-on-surface">{formData.claimedAmount || '—'}</dd>
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Date of Incident</dt>
@@ -90,6 +96,7 @@ export default function StepReview({ formData, files, onEdit, onToggleDeclaratio
           {strings.declaration}
         </span>
       </label>
+      {errors?.declaration && <p role="alert" className="font-body text-body-sm text-error" style={{ color: "#B91C1C" }}>{errors.declaration}</p>}
     </main>
   )
 }

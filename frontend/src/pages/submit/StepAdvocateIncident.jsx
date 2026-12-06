@@ -11,7 +11,7 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
           Name the advocate and describe what happened under Section 53.
         </p>
       </div>
-      <form className="flex flex-col gap-md" noValidate>
+      <form className="grid grid-cols-1 md:grid-cols-2 gap-md" noValidate>
         <FormField
           id="advocateName"
           label={strings.advocateName}
@@ -29,6 +29,29 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
           onChange={(e) => onChange('lawFirm', e.target.value)}
         />
         <FormField
+          id="lskNumber"
+          label={strings.lskNumber}
+          placeholder="e.g. P.105/12345"
+          value={formData.lskNumber || ''}
+          onChange={(e) => onChange('lskNumber', e.target.value)}
+        />
+        <FormField
+          id="disputeCategory"
+          label={strings.disputeCategory}
+          placeholder="e.g. Withholding client funds"
+          value={formData.disputeCategory || ''}
+          onChange={(e) => onChange('disputeCategory', e.target.value)}
+        />
+        <FormField
+          id="claimedAmount"
+          label={strings.claimedAmount}
+          placeholder="e.g. 1450000.00"
+          inputMode="decimal"
+          value={formData.claimedAmount || ''}
+          onChange={(e) => onChange('claimedAmount', e.target.value)}
+          error={errors.claimedAmount}
+        />
+        <FormField
           id="incidentDate"
           label={strings.incidentDate}
           type="date"
@@ -38,6 +61,7 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
         />
         <FormField
           id="description"
+          className="md:col-span-2"
           label={strings.whatHappened}
           type="textarea"
           rows="4"

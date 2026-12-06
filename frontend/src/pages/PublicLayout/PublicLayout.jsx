@@ -14,7 +14,7 @@ export default function PublicLayout() {
 
   return (
     <LanguageProvider>
-      <header className="w-full bg-background border-b border-divider">
+      <header className={`w-full bg-background border-b border-divider ${['/', '/submit'].includes(location.pathname) ? 'hidden md:block' : ''}`}>
         <div className="w-full max-w-7xl mx-auto px-md py-md md:px-xl flex flex-col md:flex-row md:items-center md:justify-between gap-md">
           <div className="flex flex-col gap-xs">
             <span className="font-label text-label-lg tracking-wide uppercase text-on-background">
@@ -53,7 +53,7 @@ export default function PublicLayout() {
         </div>
       </header>
 
-      <main className="w-full mx-auto px-md py-xl md:px-lg md:py-2xl flex-1" style={{ maxWidth: '100%' }}>
+      <main className={`w-full max-w-7xl mx-auto flex-1 ${['/', '/submit'].includes(location.pathname) ? 'px-0 py-0 md:px-lg md:py-2xl' : 'px-md py-xl md:px-lg md:py-2xl'}`}>
         <Outlet />
       </main>
     </LanguageProvider>

@@ -135,7 +135,7 @@ export default function CaseWorkspace() {
 
       {!loading && !error && caseData && (
         <>
-          <section aria-label="Case context" className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md pb-lg border-b border-divider">
+          <section aria-label="Case context" className="flex min-h-[112px] flex-col items-start justify-between gap-md pb-lg border-b border-divider lg:min-h-[120px] lg:flex-row lg:items-end lg:justify-between">
             <div className="flex flex-col gap-xs">
               <h1 className="font-headline text-headline-md text-on-surface">
                 {title}
@@ -147,7 +147,7 @@ export default function CaseWorkspace() {
             <button
               type="button"
               disabled={loading}
-              className="shrink-0 w-full lg:w-auto mt-md min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="shrink-0 w-auto self-end min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Issue Notice
             </button>
@@ -227,7 +227,7 @@ export default function CaseWorkspace() {
                     />
                     <button
                       type="submit"
-                      className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+                      className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
                     >
                       Add Note
                     </button>
@@ -347,7 +347,7 @@ export default function CaseWorkspace() {
                                   type="button"
                                   disabled={reviewingId === tx.id}
                                   onClick={() => handleReviewTransaction(tx.id, 'confirmed')}
-                                  className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                  className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                   Confirm
                                 </button>
@@ -355,7 +355,7 @@ export default function CaseWorkspace() {
                                   type="button"
                                   disabled={reviewingId === tx.id}
                                   onClick={() => handleReviewTransaction(tx.id, 'corrected')}
-                                  className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                  className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                   Correct
                                 </button>
@@ -363,7 +363,7 @@ export default function CaseWorkspace() {
                                   type="button"
                                   disabled={reviewingId === tx.id}
                                   onClick={() => handleReviewTransaction(tx.id, 'rejected')}
-                                  className="shrink-0 w-full sm:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                  className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                   Reject
                                 </button>

@@ -125,9 +125,9 @@ export default function SubmitComplaint() {
         complainantEmail: formData.complainant_email,
         complainantCounty: formData.complainant_county,
         advocateName: formData.advocate_name,
-        firmName: formData.law_firm,
-        lskNumber: formData.lsk_number,
-        category: formData.dispute_category,
+        advocateFirm: formData.law_firm,
+        advocateLskNumber: formData.lsk_number,
+        disputeCategory: formData.dispute_category,
         claimedAmount: formData.disputed_amount,
         currency: 'KES',
         incidentDate: formData.incident_date,
@@ -178,7 +178,7 @@ export default function SubmitComplaint() {
             <button
               type="button"
               onClick={() => setDraftSaved(true)}
-              className="w-full sm:w-auto min-h-[44px] bg-transparent text-on-background border border-transparent rounded-sm py-sm font-label text-label-lg inline-flex items-center justify-center underline underline-offset-4 transition-colors duration-state-change ease-state-change hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+              className="w-auto min-h-[44px] bg-transparent text-on-background border border-transparent rounded-sm py-sm font-label text-label-lg inline-flex items-center justify-center underline underline-offset-4 transition-colors duration-state-change ease-state-change hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
             >
               {t.saveDraft}
             </button>
@@ -189,7 +189,7 @@ export default function SubmitComplaint() {
           <button
             type="button"
             onClick={() => navigate(`/track?id=${reference}`)}
-            className="w-full md:w-auto shrink-0 min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+            className="w-auto shrink-0 min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
           >
             {t.track}
           </button>
@@ -201,9 +201,9 @@ export default function SubmitComplaint() {
     return (
       <form onSubmit={handleSubmit} className="flex flex-col gap-2xl" noValidate>
       {error && (
-        <div role="alert" className="bg-surface text-on-surface rounded-sm p-lg flex flex-col gap-sm">
-          <span className="font-label text-label-lg text-on-surface">Error</span>
-          <span className="font-body text-body-md text-on-surface">{error}</span>
+        <div role="alert" className="bg-surface border border-error text-error rounded-sm p-lg flex flex-col gap-sm">
+          <span className="font-label text-label-lg text-error">Error</span>
+          <span className="font-body text-body-md text-error">{error}</span>
         </div>
       )}
       <div className="flex flex-col gap-sm">
@@ -292,7 +292,7 @@ export default function SubmitComplaint() {
           <button
             type="button"
             onClick={() => setStep('advocate')}
-            className="shrink-0 w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
             {t.next}
           </button>
@@ -349,14 +349,14 @@ export default function SubmitComplaint() {
           <button
             type="button"
             onClick={() => setStep('complainant')}
-            className="shrink-0 w-full md:w-auto min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            className="shrink-0 w-auto min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
             {t.back}
           </button>
           <button
             type="button"
             onClick={() => setStep('evidence')}
-            className="shrink-0 w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
             {t.next}
           </button>
@@ -405,7 +405,7 @@ export default function SubmitComplaint() {
               <button
                 type="button"
                 onClick={() => missingFileInputRef.current?.click()}
-                className="shrink-0 w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md py-sm font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+                className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md py-sm font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
               >
                 {t.attach}
               </button>
@@ -420,14 +420,14 @@ export default function SubmitComplaint() {
           <button
             type="button"
             onClick={() => setStep('advocate')}
-            className="shrink-0 w-full md:w-auto min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            className="shrink-0 w-auto min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
             {t.back}
           </button>
           <button
             type="button"
             onClick={() => setStep('review')}
-            className="shrink-0 w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
             {t.next}
           </button>
@@ -440,7 +440,7 @@ export default function SubmitComplaint() {
             <button
               type="button"
               onClick={() => setDraftSaved(true)}
-              className="w-full sm:w-auto min-h-[44px] bg-transparent text-on-background border border-transparent rounded-sm py-sm font-label text-label-lg inline-flex items-center justify-center underline underline-offset-4 transition-colors duration-state-change ease-state-change hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+              className="w-auto min-h-[44px] bg-transparent text-on-background border border-transparent rounded-sm py-sm font-label text-label-lg inline-flex items-center justify-center underline underline-offset-4 transition-colors duration-state-change ease-state-change hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
             >
               {t.saveDraft}
             </button>
@@ -452,7 +452,7 @@ export default function SubmitComplaint() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full md:w-auto shrink-0 min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+            className="w-auto shrink-0 min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-lg py-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
           >
             {loading ? t.loading : t.submit}
           </button>

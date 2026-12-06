@@ -1,14 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-
 const STEPS = [
-  { key: 'complainant', label: 'complainant', to: '/' },
-  { key: 'advocate', label: 'advocateIncident', to: '/submit' },
-  { key: 'evidence', label: 'evidence', to: '/submit' },
-  { key: 'review', label: 'review', to: '/submit' },
+  { key: 'complainant', label: 'complainant' },
+  { key: 'advocate', label: 'advocateIncident' },
+  { key: 'evidence', label: 'evidence' },
+  { key: 'review', label: 'review' },
 ]
 
-export default function StepSheet({ open, onClose, currentStep, strings }) {
+export default function StepSheet({ open, onClose, currentStep, strings, onSelectStep }) {
   const sheetRef = useRef(null)
 
   useEffect(() => {
@@ -36,7 +34,7 @@ export default function StepSheet({ open, onClose, currentStep, strings }) {
         className="fixed inset-0 z-40 bg-on-background/50"
         onClick={handleBackdropClick}
       />
-      <div ref={sheetRef} role="dialog" aria-modal="true" aria-labelledby="step-sheet-title" className="bg-surface text-on-surface border-t border-border w-full flex flex-col">
+      <div ref={sheetRef} role="dialog" aria-modal="true" aria-labelledby="step-sheet-title" className="fixed bottom-0 left-0 right-0 z-50 max-h-[80vh] overflow-y-auto bg-surface text-on-surface border-t border-border w-full flex flex-col rounded-t-lg">
         <header className="px-md py-sm border-b border-divider flex items-center justify-between">
           <h2 id="step-sheet-title" className="font-title text-title-md text-on-surface">{strings.complaintSteps || 'Complaint Steps'}</h2>
           <button
@@ -57,10 +55,14 @@ export default function StepSheet({ open, onClose, currentStep, strings }) {
             const current = n === currentStep
             const upcoming = n > currentStep
             return (
-              <Link
+              <button
                 key={step.key}
-                to={step.to}
-                onClick={onClose}
+                type="button"
+                disabled={upcoming}
+                onClick={() => {
+                  onSelectStep?.(n)
+                  onClose()
+                }}
                 className={`min-h-[56px] w-full py-sm flex items-center justify-between gap-sm text-left cursor-pointer transition-colors duration-state-change ease-state-change ${
                   done
                     ? 'text-on-surface hover:bg-background'
@@ -92,7 +94,7 @@ export default function StepSheet({ open, onClose, currentStep, strings }) {
                     {strings.upcoming}
                   </span>
                 )}
-              </Link>
+              </button>
             )
           })}
         </nav>

@@ -5,14 +5,14 @@ const STEPS = [
   { key: 'review', label: 'review' },
 ]
 
-export default function StepProgress({ currentStep, strings, onOpenSheet }) {
+export default function StepProgress({ currentStep, strings, onOpenSheet, isOpen = false }) {
   const step = STEPS[currentStep - 1]
 
   return (
     <div className="sticky top-[56px] z-20 bg-background border-b border-divider px-md py-sm">
       <button
         type="button"
-        aria-expanded="false"
+        aria-expanded={isOpen}
         aria-label="Change complaint step"
         onClick={onOpenSheet}
         className="w-full text-left flex flex-col gap-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary rounded-sm"

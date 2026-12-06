@@ -1,14 +1,5 @@
 import FormField from '@/components/form/FormField'
 
-const COUNTIES = [
-  { value: 'nairobi', label: 'nairobi' },
-  { value: 'mombasa', label: 'mombasa' },
-  { value: 'kisumu', label: 'kisumu' },
-  { value: 'nakuru', label: 'nakuru' },
-  { value: 'kiambu', label: 'kiambu' },
-  { value: 'uasin-gishu', label: 'uasinGishu' },
-]
-
 export default function StepComplainant({ formData, errors, onChange, strings }) {
   return (
     <main className="flex-1 px-md py-md flex flex-col gap-lg">
@@ -20,7 +11,7 @@ export default function StepComplainant({ formData, errors, onChange, strings })
           {strings.subtitle}
         </p>
       </div>
-      <form className="flex flex-col gap-md" noValidate>
+      <form className="grid grid-cols-1 md:grid-cols-2 gap-md" noValidate>
         <FormField
           id="fullName"
           label={strings.fullName}
@@ -29,16 +20,6 @@ export default function StepComplainant({ formData, errors, onChange, strings })
           value={formData.fullName || ''}
           onChange={(e) => onChange('fullName', e.target.value)}
           error={errors.fullName}
-        />
-        <FormField
-          id="idNumber"
-          label={strings.idNumber}
-          hint={strings.idNumberHint}
-          inputMode="numeric"
-          placeholder="e.g. 29481052"
-          value={formData.idNumber || ''}
-          onChange={(e) => onChange('idNumber', e.target.value)}
-          error={errors.idNumber}
         />
         <FormField
           id="phone"
@@ -66,18 +47,10 @@ export default function StepComplainant({ formData, errors, onChange, strings })
           id="county"
           label={strings.county}
           hint={strings.countyHint}
-          type="select"
+          placeholder="e.g. Nairobi"
           value={formData.county || ''}
           onChange={(e) => onChange('county', e.target.value)}
-          error={errors.county}
-        >
-          <option value="">{strings.selectCounty}</option>
-          {COUNTIES.map((c) => (
-            <option key={c.value} value={c.value}>
-              {strings[c.label]}
-            </option>
-          ))}
-        </FormField>
+        />
       </form>
     </main>
   )
