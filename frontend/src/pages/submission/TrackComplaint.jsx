@@ -95,7 +95,7 @@ export default function TrackComplaint() {
               <button
                 type="submit"
                 disabled={loading}
-                className="shrink-0 w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? 'Looking up...' : 'Lookup Case'}
               </button>
@@ -137,7 +137,7 @@ export default function TrackComplaint() {
               />
               <button
                 type="submit"
-                className="shrink-0 w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+                className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
               >
                 Lookup Case
               </button>
@@ -182,7 +182,7 @@ export default function TrackComplaint() {
             />
             <button
               type="submit"
-              className="shrink-0 w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+              className="shrink-0 w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
             >
               Lookup Case
             </button>
@@ -252,7 +252,7 @@ export default function TrackComplaint() {
           <button
             type="button"
             onClick={() => document.getElementById('upload-requested-doc')?.click()}
-            className="w-full md:w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md py-sm font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+            className="w-auto min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md py-sm font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
           >
             Upload Document
           </button>
