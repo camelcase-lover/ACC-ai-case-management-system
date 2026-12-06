@@ -99,9 +99,9 @@ export default function SubmitComplaint() {
     try {
       const payload = {
         complainantName: formData.fullName.trim(),
-        complainantPhone: formData.phone.trim(),
+        ...(formData.phone.trim() ? { complainantPhone: formData.phone.trim() } : {}),
         ...(formData.email.trim() ? { complainantEmail: formData.email.trim() } : {}),
-        complainantCounty: formData.county,
+        ...(formData.county.trim() ? { complainantCounty: formData.county.trim() } : {}),
         advocateName: formData.advocateName.trim(),
         ...(formData.lawFirm.trim() ? { advocateFirm: formData.lawFirm.trim() } : {}),
         ...(formData.lskNumber.trim() ? { advocateLskNumber: formData.lskNumber.trim() } : {}),
