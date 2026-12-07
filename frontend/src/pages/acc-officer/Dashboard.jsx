@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { listComplaints } from '@/api/cases.jsx'
-import { OFFICER_KPIS } from '@/utils/constant'
 
 export default function Dashboard() {
   const [searchParams] = useSearchParams()
@@ -59,7 +58,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-xl">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-md">
+      <div className="flex min-h-[112px] flex-col items-start justify-between gap-md sm:min-h-[120px] sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-xs">
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance">
             Case Triage & Overview
@@ -71,28 +70,15 @@ export default function Dashboard() {
 
         <button
           type="button"
-          className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
+          className="shrink-0 w-auto self-end min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-on-background hover:border-on-background focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background cursor-pointer"
         >
           + Log Manual Intake
         </button>
       </div>
 
       {!loading && !error && (
-        <section aria-label="Key metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
-          {OFFICER_KPIS.map((kpi) => (
-            <div key={kpi.id} className="bg-surface rounded-sm p-lg flex flex-col gap-sm">
-              <span className="font-label text-label-md tracking-wide uppercase text-on-surface">
-                {kpi.label}
-              </span>
-              <span className="font-display text-display-lg tabular-nums text-on-surface">{kpi.value}</span>
-              <span className="font-body text-body-sm text-on-surface">{kpi.delta}</span>
-            </div>
-          ))}
-        </section>
-      )}
-
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md pt-sm">
-        <div className="flex items-center">
+        <div className="flex flex-col items-center gap-md md:flex-row md:items-center md:justify-between gap-md pt-sm">
+        <div className="flex items-center w-full md:w-auto">
           <label htmlFor="triage-search" className="sr-only">
             Search case ID or advocate
           </label>
@@ -102,17 +88,17 @@ export default function Dashboard() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search case ID or advocate..."
-            className="w-72 bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            className="w-full md:w-72 min-h-[44px] bg-surface text-on-surface border border-border rounded-sm px-md font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
           />
         </div>
 
-        <div className="flex items-center gap-lg" role="tablist" aria-label="Queue filters">
+        <div className="flex items-center gap-lg w-full md:w-auto justify-center md:justify-start" role="tablist" aria-label="Queue filters">
           <button
             type="button"
             role="tab"
             aria-selected={filter === 'all'}
             onClick={() => setFilter('all')}
-            className={`font-label text-label-md border-b-2 inline-flex items-center cursor-pointer ${
+            className={`font-label text-label-md border-b-2 inline-flex items-center cursor-pointer min-h-[44px] ${
               filter === 'all' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
             }`}
           >
@@ -123,7 +109,7 @@ export default function Dashboard() {
             role="tab"
             aria-selected={filter === 'high'}
             onClick={() => setFilter('high')}
-            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer ${
+            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer min-h-[44px] ${
               filter === 'high' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
             }`}
           >
@@ -134,14 +120,15 @@ export default function Dashboard() {
             role="tab"
             aria-selected={filter === 'awaiting'}
             onClick={() => setFilter('awaiting')}
-            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer ${
+            className={`font-body text-body-md border-b-2 inline-flex items-center cursor-pointer min-h-[44px] ${
               filter === 'awaiting' ? 'text-on-background border-primary' : 'text-on-background border-transparent hover:underline underline-offset-4'
             }`}
           >
             Awaiting Info ({awaitingCount})
           </button>
         </div>
-      </div>
+        </div>
+      )}
 
       {loading ? (
         <p className="font-body text-body-md text-on-background">Loading complaints...</p>
@@ -151,7 +138,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={handleRetry}
-            className="shrink-0 bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
+            className="shrink-0 min-h-[44px] bg-primary text-on-primary border border-primary rounded-sm px-md font-label text-label-md inline-flex items-center justify-center cursor-pointer"
           >
             Retry
           </button>
