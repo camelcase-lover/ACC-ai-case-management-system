@@ -6,7 +6,8 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0.105"
 axum = "0.8.9"
-chrono = "0.4.45"
+bigdecimal = "0.4.11"
+chrono = {version = "0.4.45", features = ["serde"]}
 diesel = {version = "2.4.1", features = ["uuid", "chrono", "postgres", "r2d2"]}
 dotenv = "0.15.0"
 image = "0.25.10"
