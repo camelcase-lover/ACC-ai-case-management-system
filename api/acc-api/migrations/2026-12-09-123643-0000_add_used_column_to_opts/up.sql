@@ -1,0 +1,3 @@
+-- Your SQL goes here
+ALTER TABLE otps
+ADD COLUMN used BOOLEAN NOT NULL DEFAULT False;

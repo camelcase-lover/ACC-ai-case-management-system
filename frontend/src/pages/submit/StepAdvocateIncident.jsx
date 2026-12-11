@@ -36,13 +36,6 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
           onChange={(e) => onChange('lskNumber', e.target.value)}
         />
         <FormField
-          id="disputeCategory"
-          label={strings.disputeCategory}
-          placeholder="e.g. Withholding client funds"
-          value={formData.disputeCategory || ''}
-          onChange={(e) => onChange('disputeCategory', e.target.value)}
-        />
-        <FormField
           id="claimedAmount"
           label={strings.claimedAmount}
           placeholder="e.g. 1450000.00"
@@ -54,6 +47,7 @@ export default function StepAdvocateIncident({ formData, errors, onChange, strin
         <FormField
           id="incidentDate"
           label={strings.incidentDate}
+          hint={strings.dateFormatHint}
           type="date"
           value={formData.incidentDate || ''}
           onChange={(e) => onChange('incidentDate', e.target.value)}

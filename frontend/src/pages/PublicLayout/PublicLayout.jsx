@@ -9,12 +9,13 @@ export const PUBLIC_NAV = [
 
 export default function PublicLayout() {
   const location = useLocation()
+  const isAuthPage = location.pathname === '/auth'
 
   const isActive = (to) => location.pathname === to
 
   return (
     <LanguageProvider>
-      <header className={`w-full bg-background border-b border-divider ${['/', '/submit'].includes(location.pathname) ? 'hidden md:block' : ''}`}>
+      <header className={`w-full bg-background border-b border-divider ${isAuthPage ? 'hidden' : ['/', '/submit'].includes(location.pathname) ? 'hidden md:block' : ''}`}>
         <div className="w-full max-w-7xl mx-auto px-md py-md md:px-xl flex flex-col md:flex-row md:items-center md:justify-between gap-md">
           <div className="flex flex-col gap-xs">
             <span className="font-label text-label-lg tracking-wide uppercase text-on-background">

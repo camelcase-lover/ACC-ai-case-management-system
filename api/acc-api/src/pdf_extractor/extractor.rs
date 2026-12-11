@@ -1,6 +1,7 @@
-use anyhow::{bail, Context, Result};
+use anyhow::{bail, Context};
 use pdf_oxide::PdfDocument;
 use serde_json::{json, Value};
+use crate::ocr::ocr_utils::get_text_from_bytes;
 
 const MAX_PDF_SIZE: usize = 25 * 1024 * 1024;
 const MAX_PDF_PAGES: usize = 100;
@@ -8,7 +9,7 @@ const MAX_PDF_PAGES: usize = 100;
 pub async fn extract_pdf_to_json(
     filename: String,
     bytes: Vec<u8>,
-) -> Result<Value>{
+) -> anyhow::Result<Value>{
     tokio::task::spawn_blocking(move|| {
         extract_pdf_blocking(filename, bytes)
     })
@@ -19,7 +20,7 @@ pub async fn extract_pdf_to_json(
 fn extract_pdf_blocking(
     filename: String,
     bytes: Vec<u8>,
-) -> Result<Value>{
+) -> anyhow::Result<Value>{
     if bytes.is_empty(){
         bail!("PDF file is empty");
     }
@@ -43,7 +44,7 @@ fn extract_pdf_blocking(
     let mut pages = Vec::with_capacity(page_count);
     for page_index in 0..page_count{
         let structured = pdf
-            .extract_structed(page_index)
+            .extract_structured(page_index)
             .with_context(|| {
                 format!("Failed to extract page {}", page_index + 1)
             })?;
@@ -75,7 +76,7 @@ fn extract_pdf_blocking(
                             .cells
                             .iter()
                             .map(|cell|{
-                                join!({
+                                json!({
                                     "text": cell.text,
                                     "is_header": cell.is_header,
                                     "rowspan": cell.rowspan,
@@ -126,4 +127,41 @@ fn extract_pdf_blocking(
         "full_text": full_text,
         "pages": pages
     }))
+}
+async fn extract_image(
+    filename: String,
+    bytes: Vec<u8>,
+    extention: &'static str,
+) -> anyhow::Result<serde_json::Value>{
+    let text = tokio::task::spawn_blocking(move || {
+        get_text_from_bytes(&bytes, extention)
+    })
+    .await??;
+    Ok(json!({
+        "filename": filename,
+        "document_type": "image",
+        "extraction_status": "completed",
+        "full_text": text,
+        "pages": [{
+            "page_number": 1,
+            "text": text
+        }]
+    }))
+}
+
+pub async fn extract_document(
+    filename: String,
+    content_type: &str,
+    bytes: Vec<u8>
+) -> anyhow::Result<serde_json::Value>{
+    match  content_type {
+        "application/pdf" => {
+            extract_pdf_to_json(filename, bytes).await
+        }
+
+        "image/jpeg" => extract_image(filename, bytes, ".jpg").await,
+        "image/png" => extract_image(filename, bytes, ".png").await,
+        "image/webp" => extract_image(filename, bytes, ".webp").await,
+        _ => bail!("Unsupported document format"),
+    }
 }

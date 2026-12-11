@@ -48,16 +48,12 @@ export default function StepReview({ formData, files, errors, onEdit, onToggleDe
             <dd className="font-mono text-mono-md text-on-surface">{formData.lskNumber || '—'}</dd>
           </div>
           <div className="flex flex-col gap-xs">
-            <dt className="font-label text-label-sm uppercase text-muted">Dispute Category</dt>
-            <dd className="font-body text-body-md text-on-surface">{formData.disputeCategory || '—'}</dd>
-          </div>
-          <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Disputed Amount (KES)</dt>
             <dd className="font-mono text-mono-md text-on-surface">{formData.claimedAmount || '—'}</dd>
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Date of Incident</dt>
-            <dd className="font-body text-body-md text-on-surface">{formData.incidentDate || '—'}</dd>
+            <dd className="font-mono text-mono-md tabular-nums text-on-surface">{formData.incidentDate || '—'}</dd>
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="font-label text-label-sm uppercase text-muted">Summary</dt>

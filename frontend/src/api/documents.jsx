@@ -28,10 +28,8 @@ export async function uploadDocument(complaintId, file) {
  * @returns {Promise<import('../types/api.js').Paginated<import('../types/document.js').Document>>}
  */
 export async function listDocuments(complaintId, limit = 20, offset = 0) {
-  const url = new URL(`${BASE_URL}/complaints/${complaintId}/documents`)
-  url.searchParams.set('limit', String(limit))
-  url.searchParams.set('offset', String(offset))
-  return request(url.toString(), { method: 'GET' })
+  const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+  return request(`${BASE_URL}/complaints/${complaintId}/documents?${params}`, { method: 'GET' })
 }
 
 /**

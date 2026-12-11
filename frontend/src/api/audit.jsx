@@ -12,8 +12,6 @@ import { request, BASE_URL } from './client.jsx'
  * @returns {Promise<import('../types/api.js').Paginated<import('../types/case.js').AuditEvent>>}
  */
 export async function getAudit(complaintId, limit = 20, offset = 0) {
-  const url = new URL(`${BASE_URL}/officer/complaints/${complaintId}/audit`)
-  url.searchParams.set('limit', String(limit))
-  url.searchParams.set('offset', String(offset))
-  return request(url.toString(), { method: 'GET' })
+  const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+  return request(`${BASE_URL}/officer/complaints/${complaintId}/audit?${params}`, { method: 'GET' })
 }

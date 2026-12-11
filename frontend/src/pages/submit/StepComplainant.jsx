@@ -27,7 +27,7 @@ export default function StepComplainant({ formData, errors, onChange, strings })
           hint={strings.phoneNumberHint}
           type="tel"
           inputMode="tel"
-          placeholder="e.g. 0712 345 678"
+          placeholder="+254712345678"
           value={formData.phone || ''}
           onChange={(e) => onChange('phone', e.target.value)}
           error={errors.phone}

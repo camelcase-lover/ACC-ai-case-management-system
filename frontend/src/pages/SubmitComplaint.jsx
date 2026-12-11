@@ -1,10 +1,10 @@
 import { useState, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '@/context/LanguageContext'
 import i18nStrings from '@/i18n/strings'
 import { createComplaint } from '@/api/complaints.jsx'
-import { uploadDocument } from '@/api/documents.jsx'
 import { ApiError } from '@/api/client.jsx'
+import AuthSso from '@/pages/auth/auth-sso'
 import MobileHeader from '@/components/layout/MobileHeader'
 import NavDrawer from '@/components/layout/NavDrawer'
 import StepProgress from '@/components/form/StepProgress'
@@ -14,7 +14,7 @@ import StepComplainant from '@/pages/submit/StepComplainant'
 import StepAdvocateIncident from '@/pages/submit/StepAdvocateIncident'
 import StepEvidence from '@/pages/submit/StepEvidence'
 import StepReview from '@/pages/submit/StepReview'
-import SubmitSuccess from '@/pages/submit/SubmitSuccess'
+import LoadingButton from '@/components/form/LoadingButton'
 
 const INITIAL_FORM_DATA = {
   fullName: '',
@@ -24,7 +24,6 @@ const INITIAL_FORM_DATA = {
   advocateName: '',
   lawFirm: '',
   lskNumber: '',
-  disputeCategory: '',
   claimedAmount: '',
   incidentDate: '',
   description: '',
@@ -35,20 +34,27 @@ const STEP_KEYS = ['complainant', 'advocate', 'evidence', 'review']
 
 export default function SubmitComplaint() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { lang } = useLanguage()
   const i18n = i18nStrings[lang]
   const [currentStep, setCurrentStep] = useState(1)
-  const [formData, setFormData] = useState({ ...INITIAL_FORM_DATA })
+  const [formData, setFormData] = useState(() => {
+    if (location.state?.draft) return { ...INITIAL_FORM_DATA, ...location.state.draft }
+    try {
+      return { ...INITIAL_FORM_DATA, ...JSON.parse(sessionStorage.getItem('acc_complaint_draft') || '{}') }
+    } catch {
+      return { ...INITIAL_FORM_DATA }
+    }
+  })
   const [errors, setErrors] = useState({})
-  const [files, setFiles] = useState([])
+  const [files, setFiles] = useState(() => location.state?.evidenceFiles || [])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [sheetOpen, setSheetOpen] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const [reference, setReference] = useState(null)
-  const [copyState, setCopyState] = useState('idle')
+  const [autoRetrying, setAutoRetrying] = useState(false)
   const [submissionError, setSubmissionError] = useState(null)
-  const [uploadError, setUploadError] = useState(null)
+  const [retryAvailable, setRetryAvailable] = useState(false)
+  const [authRequired, setAuthRequired] = useState(false)
 
   const onChange = useCallback((field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
@@ -59,16 +65,20 @@ export default function SubmitComplaint() {
     const nextErrors = {}
     if (step === 1) {
       if (!formData.fullName.trim()) nextErrors.fullName = i18n.errorRequired
-      if (formData.phone.trim() && !/^\+?[0-9\s()-]{7,20}$/.test(formData.phone.trim())) {
+      if (!/^\+254[17]\d{8}$/.test(formData.phone.trim())) {
         nextErrors.phone = i18n.errorPhone
       }
-      if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
         nextErrors.email = i18n.errorEmail
       }
     }
     if (step === 2) {
       if (!formData.advocateName.trim()) nextErrors.advocateName = i18n.errorAdvocate
-      if (!formData.incidentDate) nextErrors.incidentDate = i18n.errorDate
+      const parsedDate = new Date(`${formData.incidentDate}T00:00:00Z`)
+      const validIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(formData.incidentDate)
+        && !Number.isNaN(parsedDate.getTime())
+        && parsedDate.toISOString().slice(0, 10) === formData.incidentDate
+      if (!validIsoDate) nextErrors.incidentDate = i18n.errorDate
       if (!formData.description.trim() || formData.description.trim().length < 50) {
         nextErrors.description = i18n.errorDescription
       }
@@ -92,47 +102,67 @@ export default function SubmitComplaint() {
       return
     }
 
+    if (!localStorage.getItem('acc_auth_token')) {
+      setAuthRequired(true)
+      return
+    }
+
     setSubmitting(true)
+    setAutoRetrying(false)
     setSubmissionError(null)
-    setUploadError(null)
+    setRetryAvailable(false)
     try {
+      sessionStorage.setItem('acc_complaint_draft', JSON.stringify(formData))
       const payload = {
-        complainantName: formData.fullName.trim(),
-        ...(formData.phone.trim() ? { complainantPhone: formData.phone.trim() } : {}),
-        ...(formData.email.trim() ? { complainantEmail: formData.email.trim() } : {}),
-        ...(formData.county.trim() ? { complainantCounty: formData.county.trim() } : {}),
-        advocateName: formData.advocateName.trim(),
-        ...(formData.lawFirm.trim() ? { advocateFirm: formData.lawFirm.trim() } : {}),
-        ...(formData.lskNumber.trim() ? { advocateLskNumber: formData.lskNumber.trim() } : {}),
-        ...(formData.disputeCategory ? { disputeCategory: formData.disputeCategory } : {}),
-        incidentDate: formData.incidentDate,
-        incidentSummary: formData.description.trim(),
-        ...(formData.claimedAmount ? { claimedAmount: formData.claimedAmount } : {}),
-        currency: 'KES',
+        complainant_name: formData.fullName.trim(),
+        complainant_phone: formData.phone.trim(),
+        complainant_email: formData.email.trim(),
+        incident_county: formData.county.trim(),
+        advocate_name: formData.advocateName.trim(),
+        law_firm: formData.lawFirm.trim(),
+        lsk_practising_number: formData.lskNumber.trim(),
+        date_of_incident: formData.incidentDate,
+        disputed_amount: formData.claimedAmount.trim(),
+        description: formData.description.trim(),
+        documents: files.map(({ file }) => file),
       }
-
-      const created = await createComplaint(payload)
-      setReference(created.reference)
-
-      if (files.length) {
-        const results = await Promise.allSettled(
-          files.map(({ file }) => uploadDocument(created.id, file)),
-        )
-        const failedUploads = results.filter((result) => result.status === 'rejected')
-        if (failedUploads.length) {
-          setUploadError(
-            `${failedUploads.length} of ${files.length} evidence file(s) could not be uploaded. Keep your reference and contact the Commission to attach them.`,
-          )
+      let created
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          created = await createComplaint(payload)
+          break
+        } catch (err) {
+          if (err instanceof ApiError || attempt === 1) throw err
+          setAutoRetrying(true)
+          setSubmissionError(i18n.autoRetryNotice)
+          await new Promise((resolve) => window.setTimeout(resolve, 800))
         }
       }
-      setSubmitted(true)
+      sessionStorage.removeItem('acc_complaint_draft')
+      navigate('/submission-result', { state: { response: created, isError: false } })
     } catch (err) {
+      if (err instanceof ApiError) {
+        navigate('/submission-result', {
+          state: {
+            response: err.response || { message: err.message, details: err.details },
+            isError: true,
+            status: err.status,
+            draft: formData,
+            evidenceFiles: files,
+          },
+        })
+        return
+      }
       setSubmissionError(
-        err instanceof ApiError
-          ? err.message || 'Failed to submit complaint. Please try again.'
-          : 'An unexpected error occurred. Please try again.',
+        err?.name === 'AbortError'
+          ? 'The request took too long. Check your connection and try again.'
+          : err instanceof TypeError && err.message === 'Failed to fetch'
+            ? 'We could not reach the server. Check your internet connection and try again.'
+            : err?.message || 'We could not submit the complaint. Please try again.',
       )
+      setRetryAvailable(true)
     } finally {
+      setAutoRetrying(false)
       setSubmitting(false)
     }
   }
@@ -152,8 +182,10 @@ export default function SubmitComplaint() {
 
     if (validFiles.length !== newFiles.length) {
       setSubmissionError('Only PDF, JPG, and PNG files up to 10 MB each are accepted.')
+      setRetryAvailable(false)
     } else {
       setSubmissionError(null)
+      setRetryAvailable(false)
     }
 
     const added = validFiles.map((file) => ({
@@ -172,17 +204,6 @@ export default function SubmitComplaint() {
   const handleToggleDeclaration = () => {
     setFormData((prev) => ({ ...prev, declaration: !prev.declaration }))
     setErrors((prev) => ({ ...prev, declaration: null }))
-  }
-
-  const handleCopy = async () => {
-    if (!reference) return
-    try {
-      await navigator.clipboard.writeText(reference)
-      setCopyState('copied')
-      window.setTimeout(() => setCopyState('idle'), 1500)
-    } catch {
-      setCopyState('idle')
-    }
   }
 
   const stepComponent = () => {
@@ -220,28 +241,8 @@ export default function SubmitComplaint() {
     i18n.review,
   ]
 
-  if (submitted) {
-    return (
-      <div className="min-h-screen flex flex-col">
-        <div className="md:hidden">
-          <MobileHeader onMenuOpen={() => setDrawerOpen(true)} />
-          <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} strings={i18n} />
-        </div>
-        <div className="w-full max-w-4xl mx-auto flex-1">
-          {uploadError && (
-            <div role="alert" className="mx-md mt-md rounded-sm border border-amber-600 bg-amber-50 p-md text-sm text-amber-950">
-              {uploadError}
-            </div>
-          )}
-          <SubmitSuccess reference={reference} onCopy={handleCopy} copied={copyState === 'copied'} strings={i18n} />
-          <div className="px-md pb-xl flex justify-end">
-            <button type="button" onClick={() => navigate(`/track?id=${encodeURIComponent(reference)}`)} className="min-h-[48px] w-auto bg-primary text-on-primary border border-primary rounded-sm px-xl py-md font-label text-label-lg">
-              {i18n.trackCaseBtn}
-            </button>
-          </div>
-        </div>
-      </div>
-    )
+  if (authRequired) {
+    return <AuthSso onAuthenticated={() => setAuthRequired(false)} />
   }
 
   return (
@@ -272,8 +273,18 @@ export default function SubmitComplaint() {
 
       <div className="w-full max-w-5xl mx-auto flex-1">
         {submissionError && (
-          <div role="alert" className="mx-md md:mx-xl mt-md rounded-sm border border-error p-md text-error">
+          <div role="alert" className="mx-md md:mx-xl mt-md flex flex-col items-start gap-md rounded-sm border border-error p-md text-error">
             {submissionError}
+            {retryAvailable && (
+              <LoadingButton
+                loading={submitting}
+                loadingLabel={autoRetrying ? i18n.retryingSubmission : i18n.submitting}
+                onClick={handleContinue}
+                className="h-10 rounded-sm border border-primary bg-primary px-md font-label text-label-sm text-on-primary"
+              >
+                {i18n.retrySubmission}
+              </LoadingButton>
+            )}
           </div>
         )}
         <div className="px-md py-md md:px-xl md:py-lg">
@@ -284,7 +295,9 @@ export default function SubmitComplaint() {
       <div className="md:hidden">
         <StepSheet open={sheetOpen} onClose={() => setSheetOpen(false)} currentStep={currentStep} strings={i18n} onSelectStep={setCurrentStep} />
         <StickyActionBar
-          primaryLabel={submitting ? i18n.submitting : currentStep === 4 ? i18n.submitComplaintBtn : i18n.continue}
+          primaryLabel={currentStep === 4 ? i18n.submitComplaintBtn : i18n.continue}
+          primaryLoadingLabel={autoRetrying ? i18n.retryingSubmission : i18n.submitting}
+          loading={submitting}
           onPrimary={handleContinue}
           backLabel={i18n.back}
           onBack={handleBack}
@@ -298,9 +311,14 @@ export default function SubmitComplaint() {
           {i18n.back}
         </button>
         <div className="flex items-center gap-md">
-          <button type="button" onClick={handleContinue} disabled={submitting} className="min-h-[48px] px-xl bg-primary text-on-primary border border-primary rounded-sm disabled:opacity-50">
-            {submitting ? i18n.submitting : currentStep === 4 ? i18n.submitComplaintBtn : i18n.continue}
-          </button>
+          <LoadingButton
+            loading={submitting}
+            loadingLabel={autoRetrying ? i18n.retryingSubmission : i18n.submitting}
+            onClick={handleContinue}
+            className="min-h-[48px] rounded-sm border border-primary bg-primary px-xl text-on-primary disabled:opacity-50"
+          >
+            {currentStep === 4 ? i18n.submitComplaintBtn : i18n.continue}
+          </LoadingButton>
         </div>
       </div>
     </div>

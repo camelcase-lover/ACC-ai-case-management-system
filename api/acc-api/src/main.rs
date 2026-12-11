@@ -1,6 +1,16 @@
 mod routes;
 mod db;
+mod schema;
 mod state;
+mod auth;
+mod data;
+mod middleware;
+mod model_handlers;
+mod ocr;
+mod pdf_extractor;
+mod utils;
+mod handlers;
+
 use tokio::net::TcpListener;
 use crate::routes::app_routes;
 

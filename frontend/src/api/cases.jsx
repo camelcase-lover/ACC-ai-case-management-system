@@ -13,12 +13,17 @@ import { request, BASE_URL, ApiError } from './client.jsx'
  * @returns {Promise<import('../types/api.js').Paginated<import('../types/case.js').QueueItem>>}
  */
 export async function listComplaints(q, filter, limit = 20, offset = 0) {
-  const url = new URL(`${BASE_URL}/officer/complaints`)
-  if (q) url.searchParams.set('q', q)
-  if (filter) url.searchParams.set('filter', filter)
-  url.searchParams.set('limit', String(limit))
-  url.searchParams.set('offset', String(offset))
-  return request(url.toString(), { method: 'GET' })
+  const params = new URLSearchParams()
+  if (q) params.set('q', q)
+  if (filter) params.set('filter', filter)
+  params.set('limit', String(limit))
+  params.set('offset', String(offset))
+  return request(`${BASE_URL}/officer/complaints?${params}`, { method: 'GET' })
+}
+
+/** Load the full complaint records used by the complaints queue. */
+export async function listComplaintQueue() {
+  return request(`${BASE_URL}/v1/list/complaints`, { method: 'GET' })
 }
 
 /**

@@ -18,7 +18,7 @@ diesel::table! {
         task_type -> Varchar,
         #[max_length = 10]
         model -> Varchar,
-        results -> Nullable<Jsonb>,
+        results -> Jsonb,
         #[max_length = 20]
         status -> Varchar,
         created_at -> Timestamptz,
@@ -76,6 +76,7 @@ diesel::table! {
         expires_at -> Timestamptz,
         attemps -> Int2,
         created_at -> Timestamptz,
+        used -> Bool,
     }
 }
 

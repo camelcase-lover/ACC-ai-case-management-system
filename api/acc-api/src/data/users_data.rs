@@ -54,6 +54,38 @@ pub struct Otp{
     pub user_id: Uuid,
     pub otp_hash: String,
     pub expires_at: DateTime<Utc>,
-    pub attempts: i16,
+    pub attemps: i16,
     pub created_at: DateTime<Utc>,
+    pub used: bool,
+}
+
+#[derive(Insertable)]
+#[diesel(table_name = crate::schema::users)]
+pub struct NewUser{
+    pub phone: String,
+}
+
+#[derive(Deserialize)]
+pub struct SSoAuthRequest{
+    pub phone: String,
+}
+
+#[derive(Insertable)]
+#[diesel(table_name = crate::schema::otps)]
+pub struct NewOtp{
+    pub user_id: Uuid,
+    pub otp_hash: String,
+    pub expires_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct Claims{
+    pub sub: String,
+    pub role: UserRoles,
+    pub exp: usize,
+}
+#[derive(Deserialize)]
+pub struct VerifyOtpRequest{
+    pub phone: String,
+    pub otp: String,
 }

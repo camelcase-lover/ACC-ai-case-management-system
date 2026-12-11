@@ -11,7 +11,7 @@ CHAT_TEMPLATE="${CHAT_TEMPLATE:-$AI_DIR/qwen3-chat-template.jinja}"
 HOST="${HOST:-127.0.0.1}"
 PORT="${PORT:-8080}"
 THREADS="${THREADS:-4}"
-CTX_SIZE="${CTX_SIZE:-4096}"
+CTX_SIZE="${CTX_SIZE:-16384}"
 
 PID_FILE="$AI_DIR/.run/llama-server.pid"
 LOG_FILE="$AI_DIR/logs/llama-server.log"

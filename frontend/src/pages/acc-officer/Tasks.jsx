@@ -3,6 +3,7 @@
 // Plain JavaScript (no TypeScript).
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export default function Tasks({ initialTasks = [], onToggle }) {
   const [tasks, setTasks] = useState([...initialTasks])
@@ -13,7 +14,12 @@ export default function Tasks({ initialTasks = [], onToggle }) {
   }
 
   return (
-    <div className="flex flex-col gap-sm">
+    <div className="flex flex-col gap-lg">
+      <div className="flex flex-wrap items-center justify-between gap-md">
+        <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-background">Officer Tasks</h1>
+        <Link to="/officer/tasks/model-query" className="h-9 inline-flex items-center rounded-sm bg-surface px-md font-body text-body-md text-on-surface underline underline-offset-4">AI evaluation checks</Link>
+      </div>
+      <div className="flex flex-col gap-sm">
       {tasks.map((task) => (
         <div key={task.id} className="flex items-center gap-sm">
           <input
@@ -39,6 +45,7 @@ export default function Tasks({ initialTasks = [], onToggle }) {
           <p className="font-body text-body-md text-on-surface">No tasks assigned.</p>
         </div>
       )}
+      </div>
     </div>
   )
 }
